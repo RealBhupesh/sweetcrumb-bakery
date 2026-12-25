@@ -1,13 +1,12 @@
-import { Hanken_Grotesk, Marcellus } from "next/font/google";
+import { League_Gothic, Newsreader } from "next/font/google";
 
-export const headingFont = Marcellus({
+export const headingFont = League_Gothic({
   subsets: ["latin"],
   variable: "--font-heading",
-  display: "swap",
-  weight: "400"
+  display: "swap"
 });
 
-export const bodyFont = Hanken_Grotesk({
+export const bodyFont = Newsreader({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap"

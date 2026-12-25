@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { bakery } from "@/lib/bakery";
-import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 
 export default function ContactPage() {
@@ -42,8 +41,8 @@ export default function ContactPage() {
       <PageHero
         title="Visit us"
         description="We’re in the heart of Willowbrook with cozy seating, friendly baristas, and the scent of warm bread welcoming you inside."
-        image={photo("1600093463592-8e36ae95ef56", 2400)}
-        imageAlt="Plant-filled café with wooden tables and a long bar"
+        cutout="croissant"
+        ink="yellow"
       />
 
       <section className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -61,7 +60,7 @@ export default function ContactPage() {
             </a>
           </address>
 
-          <h3 className="mt-8 text-2xl">Opening hours</h3>
+          <h3 className="mt-8 text-4xl">Opening hours</h3>
           <dl className="mt-3 border-t border-ink/10">
             {bakery.hours.map((slot) => (
               <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-b border-ink/10 py-3">
@@ -89,7 +88,7 @@ export default function ContactPage() {
 
         <form onSubmit={handleSubmit} className="grid content-start gap-5 self-start bg-oat p-6 sm:p-10">
           <div>
-            <h2 className="text-3xl sm:text-4xl">Send us a message</h2>
+            <h2 className="text-5xl sm:text-6xl">Send us a message</h2>
             <p className="mt-3 text-ink/85">
               Catering, allergies, jobs, or just to say hello. We’ll reply within one business day.
             </p>

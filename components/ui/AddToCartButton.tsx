@@ -9,9 +9,10 @@ type AddToCartButtonProps = {
   item: Omit<CartItem, "quantity">;
   className?: string;
   variant?: "solid" | "text";
+  tone?: "theme" | "coal";
 };
 
-export function AddToCartButton({ item, className, variant = "solid" }: AddToCartButtonProps) {
+export function AddToCartButton({ item, className, variant = "solid", tone = "theme" }: AddToCartButtonProps) {
   const { addItem } = useCart();
   const [addedAt, setAddedAt] = useState(0);
 
@@ -27,7 +28,11 @@ export function AddToCartButton({ item, className, variant = "solid" }: AddToCar
     <button
       type="button"
       className={clsx(
-        variant === "solid" ? "btn-primary" : "link inline-flex min-h-[44px] flex-none items-center gap-1.5",
+        variant === "solid"
+          ? tone === "coal"
+            ? "btn-coal"
+            : "btn-primary"
+          : "inline-flex min-h-[44px] flex-none items-center gap-1.5 font-display text-3xl uppercase leading-none hover:text-brand",
         className
       )}
       aria-label={addedAt ? `${item.name} added to cart` : `Add ${item.name} to cart`}

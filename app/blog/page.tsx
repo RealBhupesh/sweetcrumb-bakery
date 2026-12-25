@@ -1,6 +1,5 @@
 import Image from "next/image";
 import clsx from "clsx";
-import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { blogPosts } from "@/data/blogPosts";
 
@@ -11,10 +10,10 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        title="The journal"
+        title="Journal"
         description="Baking tips, behind-the-scenes stories, and seasonal specials from the SweetCrumb team."
-        image={photo("1509365465985-25d11c17e812", 2400)}
-        imageAlt="Cinnamon swirls scattered with pearl sugar"
+        cutout="roll"
+        ink="pink"
       />
 
       <div className="wrap space-y-16 py-16 sm:space-y-24 sm:py-24">
@@ -22,7 +21,7 @@ export default function BlogPage() {
           <article key={post.slug} id={post.slug} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div
               className={clsx(
-                "relative aspect-[4/3] overflow-hidden bg-oat",
+                "relative aspect-[4/5] overflow-hidden bg-oat",
                 index % 2 === 1 && "lg:order-2"
               )}
             >
@@ -35,12 +34,12 @@ export default function BlogPage() {
               />
             </div>
             <div>
-              <p className="font-medium text-brand">
+              <p className="text-xl text-brand">
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>, by {post.author}
               </p>
-              <h2 className="h-section mt-3">{post.title}</h2>
-              <p className="mt-4 text-xl leading-relaxed">{post.excerpt}</p>
-              <p className="mt-4 max-w-[62ch] text-ink/80">{post.content}</p>
+              <h2 className="mt-3 text-[clamp(3.6rem,7.4vw,7.4rem)] !leading-[0.84]">{post.title}</h2>
+              <p className="mt-5 text-2xl leading-snug">{post.excerpt}</p>
+              <p className="drop-cap mt-5 max-w-[62ch]">{post.content}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((tag) => (
                   <li key={tag} className="bg-oat px-4 py-1 text-[15px] font-medium first-letter:uppercase">

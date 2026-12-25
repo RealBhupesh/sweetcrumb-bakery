@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Dialog } from "@headlessui/react";
-import { photo } from "@/lib/images";
 import clsx from "clsx";
 import { PageHero } from "@/components/sections/PageHero";
 import { galleryImages } from "@/data/gallery";
@@ -28,8 +27,9 @@ export default function GalleryPage() {
       <PageHero
         title="Inside SweetCrumb"
         description="Step into our warm, sunlit bakery where butter layers puff, bread cools on racks, and celebrations are crafted by hand."
-        image={photo("1517433670267-08bbd4be890f", 2400)}
-        imageAlt="Bread shelves and warm lamps behind the counter"
+        cutout="slice"
+        ink="green"
+        long
       />
 
       <section className="wrap py-14 sm:py-20" aria-label="Photos">
@@ -82,7 +82,7 @@ export default function GalleryPage() {
       </section>
 
       <Dialog open={selectedImage !== null} onClose={() => setSelectedImage(null)} className="relative z-50">
-        <div className="fixed inset-0 bg-espresso/90" aria-hidden="true" />
+        <div className="fixed inset-0 bg-coal/90" aria-hidden="true" />
         <div className="fixed inset-0 flex items-center justify-center p-4">
           {selectedImage && (
             <Dialog.Panel className="w-full max-w-3xl overflow-hidden bg-page text-ink">
@@ -90,7 +90,7 @@ export default function GalleryPage() {
                 <Image src={selectedImage.src} alt={selectedImage.alt} fill className="object-cover" sizes="768px" />
               </div>
               <div className="flex items-center justify-between gap-4 p-5 sm:px-7">
-                <Dialog.Title className="text-xl sm:text-2xl">{selectedImage.alt}</Dialog.Title>
+                <Dialog.Title className="text-3xl sm:text-4xl">{selectedImage.alt}</Dialog.Title>
                 <button type="button" className="btn-primary flex-none" onClick={() => setSelectedImage(null)}>
                   Close
                 </button>

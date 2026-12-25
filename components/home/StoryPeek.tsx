@@ -2,41 +2,43 @@ import Image from "next/image";
 import Link from "next/link";
 import { photo } from "@/lib/images";
 
-const promises = [
-  "72-hour laminated croissants with cultured butter",
-  "House-milled grains and a wild sourdough starter",
-  "Fair-trade chocolate from small-batch makers",
-  "Produce from 12 nearby farms, and no preservatives"
-];
-
 export function StoryPeek() {
   return (
-    <section className="wrap grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.05fr] lg:gap-24">
-      <div className="lg:order-2">
-        <h2 className="h-section">Slow baking, by people who care how it’s done</h2>
-        <p className="mt-6 text-lg text-ink/80">
-          Founder Amara Collins opened SweetCrumb to bring artisanal pastries back to her hometown. From sourcing local
-          heirloom grains to composting every leftover crumb, we bake with intention for the people and planet we love.
-        </p>
-        <ul className="mt-8">
-          {promises.map((promise) => (
-            <li key={promise} className="border-t border-ink/20 py-4 text-lg last:border-b">
-              {promise}
-            </li>
-          ))}
-        </ul>
-        <Link href="/about" className="btn-outline mt-9">
-          Read our story
-        </Link>
-      </div>
-      <div className="relative aspect-[4/5] overflow-hidden bg-linen">
+    <section>
+      <div className="relative h-[80vw] max-h-[820px] overflow-hidden bg-yellow lg:h-[52vw]">
         <Image
-          src={photo("1517686469429-8bdb88b9f907")}
+          src={photo("1517686469429-8bdb88b9f907", 2200)}
           alt="Hands kneading dough on a floured table"
           fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 560px, 100vw"
+          className="object-cover contrast-125 grayscale mix-blend-multiply"
+          sizes="100vw"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-coal/75 to-transparent to-50%" />
+        <h2 className="wrap absolute inset-x-0 bottom-0 pb-[0.06em] text-[23vw] !leading-[0.8] text-white lg:text-[17vw]">
+          Slow dough
+        </h2>
+      </div>
+      <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <p className="poster text-5xl !leading-[0.92] text-brand lg:text-6xl">
+          Amara Collins came home to bake bread the long way round.
+        </p>
+        <div>
+          <div className="gap-12 text-xl leading-relaxed md:columns-2">
+            <p className="drop-cap">
+              Founder Amara Collins opened SweetCrumb to bring artisanal pastries back to her hometown. The croissants
+              are laminated over 72 hours with cultured butter. The sourdough rises on a wild starter and grain we mill
+              in house.
+            </p>
+            <p className="mt-5">
+              The chocolate is fair trade, from small-batch makers. Fruit and dairy come from 12 nearby farms, and
+              nothing we sell has a preservative in it. From sourcing heirloom grains to composting every leftover
+              crumb, we bake with intention for the people and planet we love.
+            </p>
+          </div>
+          <Link href="/about" className="btn-primary mt-9">
+            Read our story
+          </Link>
+        </div>
       </div>
     </section>
   );

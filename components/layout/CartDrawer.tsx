@@ -98,7 +98,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-espresso/60" />
+          <div className="fixed inset-0 bg-coal/60" />
         </Transition.Child>
 
         <div className="fixed inset-y-0 right-0 flex w-full max-w-md">
@@ -113,7 +113,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           >
             <Dialog.Panel className="flex w-full flex-col bg-page text-ink">
               <div className="flex flex-none items-center justify-between border-b border-ink/15 px-6 py-4">
-                <Dialog.Title className="text-3xl">Your cart</Dialog.Title>
+                <Dialog.Title className="text-5xl">Your cart</Dialog.Title>
                 <button
                   type="button"
                   className="grid h-12 w-12 place-items-center transition hover:bg-page"
@@ -126,7 +126,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
               {items.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 pb-16 text-center" role="status">
-                  <h3 className="text-3xl">{placedOrder ? "We’ve got your order" : "Nothing in here yet"}</h3>
+                  <h3 className="text-5xl">{placedOrder ? "We’ve got your order" : "Nothing in here yet"}</h3>
                   <p className="text-ink/80">
                     {placedOrder
                       ? "Our team will be in touch shortly to confirm the details and payment."
@@ -200,7 +200,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                       Clear cart
                     </button>
 
-                    <h3 className="mb-4 mt-6 text-2xl">Your details</h3>
+                    <h3 className="mb-4 mt-6 text-4xl">Your details</h3>
                     <div className="grid gap-4">
                       <label className="label">
                         Name

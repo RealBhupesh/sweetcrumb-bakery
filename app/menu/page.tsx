@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { menuCategories } from "@/data/menu";
-import { photo } from "@/lib/images";
 import clsx from "clsx";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -53,12 +52,12 @@ export default function MenuPage() {
       <PageHero
         title="The menu"
         description="From buttery croissants to celebration cakes, each bake is made from scratch with thoughtfully sourced ingredients."
-        image={photo("1534432182912-63863115e106", 2400)}
-        imageAlt="Counter piled with cakes, buns and pastries"
+        cutout="danish"
+        ink="yellow"
       />
 
-      <div className="sticky top-[76px] z-30 bg-page pt-6">
-        <div className="wrap flex flex-col gap-3 border-b border-ink/10 pb-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="sticky top-[64px] z-30 bg-page pt-3">
+        <div className="wrap flex flex-col gap-3 border-b-2 border-ink pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter by category"
@@ -108,11 +107,11 @@ export default function MenuPage() {
           if (filteredItems.length === 0) return null;
           return (
             <section key={category.id} aria-labelledby={`menu-${category.id}`}>
-              <h2 id={`menu-${category.id}`} className="h-section">
+              <h2 id={`menu-${category.id}`} className="text-[clamp(5rem,15vw,15rem)] !leading-[0.82] text-brand">
                 {category.name}
               </h2>
               <p className="mt-2 max-w-[60ch] text-lg text-ink/80">{category.description}</p>
-              <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredItems.map((item) => (
                   <ProductCard key={item.id} item={item} category={category.name} />
                 ))}
@@ -123,7 +122,7 @@ export default function MenuPage() {
 
         {items.length === 0 && (
           <div className="bg-oat px-6 py-16 text-center">
-            <h2 className="text-3xl">No bakes match that</h2>
+            <h2 className="text-5xl">No bakes match that</h2>
             <p className="mt-3 text-ink/85">Try a different word, or go back to the full menu.</p>
             <button
               type="button"

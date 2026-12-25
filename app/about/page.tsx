@@ -27,7 +27,7 @@ const milestones = [
   {
     year: "2016",
     title: "Our farmers market beginnings",
-    description: "Amara sold her first 60 loaves at the Willowbrook Saturday market — they sold out in 45 minutes."
+    description: "Amara sold her first 60 loaves at the Willowbrook Saturday market, and they sold out in 45 minutes."
   },
   {
     year: "2019",
@@ -52,15 +52,15 @@ export default function AboutPage() {
       <PageHero
         title="Our story"
         description="SweetCrumb Bakery is a women-led, community-driven space where buttery layers, warm smiles, and sustainable sourcing come together."
-        image={photo("1511018556340-d16986a1c194", 2400)}
-        imageAlt="Dark-tiled coffee bar with chalkboard menus and a pastry counter"
+        cutout="loaf"
+        ink="red"
       />
 
       <section className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <h2 className="h-section">From pop-up tents to a beloved neighborhood bakery</h2>
-          <div className="mt-6 max-w-[62ch] space-y-5 text-lg text-ink/85">
-            <p>
+          <div className="mt-6 max-w-[62ch] space-y-5 text-xl leading-relaxed">
+            <p className="drop-cap">
               SweetCrumb began as Amara’s weekend passion project. After training in Paris and New York, she returned
               home determined to bake with local ingredients, no shortcuts, and genuine hospitality. Each day, our team
               rises before dawn to shape dough, whip creams, and craft flavors that feel both nostalgic and new.
@@ -84,11 +84,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="What we care about" className="bg-moss text-white">
+      <section aria-label="What we care about" className="bg-blue text-white">
         <div className="wrap grid gap-10 pb-14 pt-12 md:grid-cols-3">
           {values.map((value) => (
             <div key={value.title}>
-              <h3 className="text-3xl">{value.title}</h3>
+              <h3 className="text-5xl">{value.title}</h3>
               <p className="mt-3 text-lg">{value.description}</p>
             </div>
           ))}
@@ -111,12 +111,12 @@ export default function AboutPage() {
                   src={member.image}
                   alt={member.imageAlt}
                   fill
-                  className="object-cover"
+                  className="object-cover grayscale contrast-125"
                   sizes="(min-width: 768px) 33vw, 340px"
                 />
               </div>
-              <h3 className="mt-5 text-3xl">{member.name}</h3>
-              <p className="mt-1 font-medium text-brand">{member.role}</p>
+              <h3 className="mt-5 text-5xl">{member.name}</h3>
+              <p className="mt-1 text-xl text-brand">{member.role}</p>
               <p className="mt-3 text-ink/85">{member.bio}</p>
             </article>
           ))}
@@ -128,9 +128,9 @@ export default function AboutPage() {
           <h2 className="h-section">How we got here</h2>
           <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((milestone) => (
-              <li key={milestone.year} className="border-t border-brand pt-5">
-                <p className="font-display text-4xl leading-none">{milestone.year}</p>
-                <h3 className="mt-4 text-2xl">{milestone.title}</h3>
+              <li key={milestone.year} className="border-t-[6px] border-ink pt-5">
+                <p className="poster text-[7rem]">{milestone.year}</p>
+                <h3 className="mt-4 text-4xl">{milestone.title}</h3>
                 <p className="mt-2 text-ink/85">{milestone.description}</p>
               </li>
             ))}

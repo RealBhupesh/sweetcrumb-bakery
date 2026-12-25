@@ -9,27 +9,27 @@ type ProductCardProps = {
 
 export function ProductCard({ item, category }: ProductCardProps) {
   return (
-    <article className="group flex flex-col">
-      <div className="relative aspect-square overflow-hidden bg-linen">
+    <article className="flex flex-col border-t-[6px] border-ink pt-3">
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="text-[2.9rem] !leading-[0.88]">{item.name}</h3>
+        <p className="poster flex-none text-[2.9rem] !leading-[0.88] text-brand">${item.price.toFixed(2)}</p>
+      </div>
+      <p className="mb-4 mt-2 max-w-[44ch] leading-snug">{item.description}</p>
+      <div className="relative mt-auto aspect-[4/3] overflow-hidden bg-oat">
         <Image
           src={item.image}
           alt={item.name}
           fill
-          className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
         />
       </div>
-      <div className="mt-5 flex items-baseline justify-between gap-4">
-        <h3 className="text-2xl">{item.name}</h3>
-        <p className="text-lg tabular-nums">${item.price.toFixed(2)}</p>
-      </div>
-      <p className="mb-3 mt-1.5 text-ink/75">{item.description}</p>
-      <div className="mt-auto flex items-center justify-between gap-4 border-t border-ink/15 pt-1.5">
+      <div className="mt-2 flex items-center justify-between gap-4">
         <AddToCartButton
           variant="text"
           item={{ id: item.id, name: item.name, price: item.price, category, image: item.image }}
         />
-        <span className="text-[15px] text-ink/70 first-letter:uppercase">{item.tags[0]}</span>
+        <span className="first-letter:uppercase">{item.tags[0]}</span>
       </div>
     </article>
   );

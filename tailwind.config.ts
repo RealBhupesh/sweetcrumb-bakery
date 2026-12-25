@@ -17,15 +17,17 @@ const config: Config = {
         ink: token("ink"),
         brand: token("brand"),
         "on-brand": token("on-brand"),
-        // Fixed in both themes
-        moss: "#26382D",
-        brass: "#CDAA74",
-        espresso: "#1B1310",
-        milk: "#FAF8F4"
+        // Poster inks, the same in both themes
+        red: "#DE2F14",
+        yellow: "#FFC72E",
+        pink: "#FFC4D8",
+        blue: "#1F3BC6",
+        green: "#0B6B45",
+        coal: "#121212"
       },
       fontFamily: {
-        display: ["var(--font-heading)", "Optima", "Georgia", "serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"]
+        display: ["var(--font-heading)", "Impact", "Arial Narrow", "sans-serif"],
+        body: ["var(--font-body)", "Georgia", "serif"]
       }
     }
   },
