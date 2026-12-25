@@ -1,49 +1,43 @@
-"use client";
-
 import Image from "next/image";
+import { bakery } from "@/lib/bakery";
+import { photo } from "@/lib/images";
 
-const instagramImages = [
-  "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0",
-  "https://images.unsplash.com/photo-1525755662778-989d0524087e",
-  "https://images.unsplash.com/photo-1572372642863-791f19d773f1",
-  "https://images.unsplash.com/photo-1543709539-4308f7e4c8dc"
+const feed = [
+  { src: photo("1607478900766-efe13248b125", 800), alt: "Cupcakes with swirled pink and blue icing" },
+  { src: photo("1464349095431-e9a21285b5f3", 800), alt: "Rainbow layer cake covered in sprinkles" },
+  { src: photo("1621303837174-89787a7d4729", 800), alt: "Pink drip cake with an ice cream cone on top" },
+  { src: photo("1486427944299-d1955d23e34d", 800), alt: "Row of cupcakes with turquoise frosting" },
+  { src: photo("1488477181946-6428a0291777", 800), alt: "Strawberry cream pots" }
 ];
 
 export function SocialFeed() {
   return (
-    <section className="bg-gradient-to-br from-soft-white via-white to-cream py-20">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-        <div className="flex-1 space-y-5">
-          <span className="text-xs uppercase tracking-[0.4em] text-caramel">On the feed</span>
-          <h2 className="font-display text-3xl font-semibold text-cocoa sm:text-4xl">
-            Follow @sweetcrumbbakery for behind-the-oven moments
-          </h2>
-          <p className="max-w-lg text-sm text-cocoa/70">
-            Daily proofing peaks, latte art pours, and customer smiles — see the stories that inspire our craft and share your own with #SweetCrumbJoy.
+    <section className="py-16 sm:py-24">
+      <div className="wrap flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <h2 className="h-section">Follow along on Instagram</h2>
+          <p className="mt-3 text-lg text-ink/80">
+            Daily proofs, latte art and happy customers. Share yours with #SweetCrumbJoy.
           </p>
-          <a
-            href="https://instagram.com/sweetcrumbbakery"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-caramel px-6 py-3 text-sm font-semibold text-soft-white transition hover:bg-caramel/90"
-          >
-            Visit Instagram
-          </a>
         </div>
-        <div className="flex flex-1 flex-wrap gap-4">
-          {instagramImages.map((src) => (
-            <div key={src} className="relative h-48 w-[calc(50%-0.5rem)] overflow-hidden rounded-3xl shadow-soft">
-              <Image
-                src={src}
-                alt="SweetCrumb Bakery Instagram"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 20vw, (min-width: 768px) 40vw, 50vw"
-              />
-            </div>
-          ))}
-        </div>
+        <a href={bakery.instagram} target="_blank" rel="noreferrer" className="btn-outline">
+          @sweetcrumbbakery
+        </a>
       </div>
+      <ul
+        tabIndex={0}
+        aria-label="Photos from Instagram"
+        className="no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto px-5 sm:px-8 xl:mx-auto xl:grid xl:max-w-[1240px] xl:grid-cols-5"
+      >
+        {feed.map((item) => (
+          <li
+            key={item.src}
+            className="relative aspect-square w-[68vw] max-w-[320px] flex-none snap-center overflow-hidden rounded-[2rem] bg-sugar xl:w-auto xl:max-w-none"
+          >
+            <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="(min-width: 1280px) 20vw, 320px" />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

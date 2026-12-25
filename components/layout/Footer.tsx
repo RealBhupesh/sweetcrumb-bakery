@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { bakery } from "@/lib/bakery";
 
 const socials = [
-  { name: "Instagram", href: "https://instagram.com/sweetcrumbbakery" },
+  { name: "Instagram", href: bakery.instagram },
   { name: "Facebook", href: "https://facebook.com/sweetcrumbbakery" },
   { name: "Pinterest", href: "https://pinterest.com/sweetcrumbbakery" }
 ];
@@ -42,81 +43,90 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-cocoa text-soft-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <h3 className="font-display text-2xl">SweetCrumb Bakery</h3>
-            <p className="text-sm leading-relaxed text-cream/90">
-              Freshly baked happiness, every day. We craft 100% handmade, preservative-free treats using locally sourced ingredients and a whole lot of love.
-            </p>
-          </div>
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Visit Us</h4>
-            <p className="text-sm text-cream/90">
-              245 Artisan Lane
-              <br />
-              Willowbrook, NY 11201
-            </p>
-            <p className="text-sm text-cream/90">
-              Weekdays: 7:00 AM – 6:00 PM
-              <br />
-              Weekends: 8:00 AM – 5:00 PM
-            </p>
-          </div>
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Contact</h4>
-            <p className="text-sm text-cream/90">
-              Phone: <Link href="tel:+15551234567" className="hover:text-white">(555) 123-4567</Link>
-              <br />
-              Email: <Link href="mailto:hello@sweetcrumbbakery.com" className="hover:text-white">hello@sweetcrumbbakery.com</Link>
-            </p>
-            <div className="flex gap-4">
-              {socials.map((social) => (
-                <Link key={social.name} href={social.href} className="text-sm font-medium hover:text-white">
-                  {social.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Join Our Oven Insider List</h4>
-            <p className="text-sm text-cream/90">
-              Get seasonal specials, baking tips, and early access to limited-edition treats.
-            </p>
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full rounded-full border border-transparent bg-soft-white px-4 py-2 text-sm text-cocoa placeholder:text-caramel/60 focus:border-caramel focus:outline-none"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setStatus("idle");
-                }}
-                required
-              />
-              <button
-                type="submit"
-                className="w-full rounded-full bg-caramel px-4 py-2 text-sm font-semibold text-soft-white transition hover:bg-caramel/90"
-              >
-                Subscribe
-              </button>
-              {status === "success" && (
-                <p className="text-xs text-cream">Thanks for joining our community!</p>
-              )}
-              {status === "error" && (
-                <p className="text-xs text-blush">Something went wrong. Please try again.</p>
-              )}
-            </form>
-          </div>
+    <footer className="bg-jam text-icing">
+      <div className="scallop text-page" />
+      <div className="wrap grid gap-12 pb-10 pt-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="md:col-span-2 lg:col-span-1">
+          <h2 className="text-[2rem] sm:text-4xl">Hear what’s baking first</h2>
+          <p className="mt-3 max-w-[46ch] text-icing/85">
+            Get seasonal specials, baking tips, and early access to limited-edition treats.
+          </p>
+          <form onSubmit={handleSubmit} className="mt-6 flex max-w-lg flex-col gap-3 sm:flex-row">
+            <label htmlFor="newsletter-email" className="sr-only">
+              Email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              className="min-h-[48px] w-full rounded-full border-0 bg-white px-6 text-base text-jam placeholder:text-jam/60 focus:ring-4 focus:ring-butter"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setStatus("idle");
+              }}
+              required
+            />
+            <button type="submit" className="btn-butter flex-none">
+              Subscribe
+            </button>
+          </form>
+          <p className="mt-3 min-h-[1.5rem] font-bold text-butter" role="status">
+            {status === "success" && "Thanks for joining our community!"}
+            {status === "error" && "That didn’t go through. Please try again."}
+          </p>
         </div>
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-cream/20 pt-8 text-xs text-cream/70 md:flex-row">
-          <p>© {new Date().getFullYear()} SweetCrumb Bakery. Taste the love in every bite.</p>
-          <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
-          </div>
+
+        <div>
+          <h3 className="text-2xl">Visit</h3>
+          <p className="mt-3 text-icing/85">
+            {bakery.address}
+            <br />
+            {bakery.city}
+          </p>
+          <dl className="mt-4 space-y-1.5 text-icing/85">
+            {bakery.hours.map((slot) => (
+              <div key={slot.days}>
+                <dt className="font-bold text-icing">{slot.days}</dt>
+                <dd>{slot.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <h3 className="text-2xl">Say hello</h3>
+          <ul className="mt-2 text-icing/85">
+            <li>
+              <a href={bakery.phoneHref} className="inline-block py-1.5 hover:text-butter">
+                {bakery.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${bakery.email}`} className="inline-block break-all py-1.5 hover:text-butter">
+                {bakery.email}
+              </a>
+            </li>
+            {socials.map((social) => (
+              <li key={social.name}>
+                <a href={social.href} target="_blank" rel="noreferrer" className="inline-block py-1.5 hover:text-butter">
+                  {social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="wrap flex flex-col justify-between gap-3 border-t border-icing/20 py-6 text-[15px] text-icing/80 sm:flex-row">
+        <p>© {new Date().getFullYear()} SweetCrumb Bakery</p>
+        <div className="flex gap-6">
+          <Link href="/privacy" className="hover:text-butter">
+            Privacy policy
+          </Link>
+          <Link href="/terms" className="hover:text-butter">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

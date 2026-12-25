@@ -1,7 +1,7 @@
 import { Hero } from "@/components/home/Hero";
 import { FeaturedMenu } from "@/components/home/FeaturedMenu";
 import { SpecialsShowcase } from "@/components/home/SpecialsShowcase";
-import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
+import { Testimonials } from "@/components/home/Testimonials";
 import { SocialFeed } from "@/components/home/SocialFeed";
 import { VisitCallout } from "@/components/home/VisitCallout";
 import { StoryPeek } from "@/components/home/StoryPeek";
@@ -13,7 +13,7 @@ export default function HomePage() {
       <SpecialsShowcase />
       <FeaturedMenu />
       <StoryPeek />
-      <TestimonialsCarousel />
+      <Testimonials />
       <SocialFeed />
       <VisitCallout />
     </>

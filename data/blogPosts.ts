@@ -1,3 +1,5 @@
+import { photo } from "@/lib/images";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -19,7 +21,7 @@ export const blogPosts: BlogPost[] = [
       "As leaves begin to tumble, our ovens turn to the comforting flavors of the season. We source heirloom apples from Willowbrook Orchard and small-batch maple syrup from Amber Ridge. The result? A line-up of aromatic treats that taste like sweater weather. Discover the stories behind each ingredient and meet the farmers who cultivate them.",
     author: "Chef Amara",
     publishedAt: "2024-09-21",
-    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187",
+    image: photo("1621743478914-cc8a86d7e7b5"),
     tags: ["seasonal", "recipes"]
   },
   {
@@ -31,7 +33,7 @@ export const blogPosts: BlogPost[] = [
       "Patience is the magic ingredient in every loaf of SweetCrumb sourdough. From cultivating a lively starter to cold-proofing for 18 hours, we walk you through the process step by step so you can recreate a slice of our bakery at home.",
     author: "Head Baker Leo",
     publishedAt: "2024-08-14",
-    image: "https://images.unsplash.com/photo-1514996937319-344454492b37",
+    image: photo("1549931319-a545dcf3bc73"),
     tags: ["bread", "techniques"]
   },
   {
@@ -43,7 +45,7 @@ export const blogPosts: BlogPost[] = [
       "We combed through hundreds of custom order requests to spot the design and flavor trends couples and hosts are loving. Spoiler: edible floral art is here to stay, and so are nostalgic flavors with modern twists.",
     author: "Design Lead Priya",
     publishedAt: "2024-07-05",
-    image: "https://images.unsplash.com/photo-1525755662778-989d0524087e",
+    image: photo("1625036811424-26f4dc5a5dde"),
     tags: ["custom", "events"]
   }
 ];

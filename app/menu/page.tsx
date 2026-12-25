@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { menuCategories } from "@/data/menu";
+import { photo } from "@/lib/images";
 import clsx from "clsx";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -48,45 +49,47 @@ export default function MenuPage() {
   }, []);
 
   return (
-    <div className="space-y-20">
+    <>
       <PageHero
-        title="Browse our handcrafted menu"
+        title="Everything we’re baking"
         description="From buttery croissants to celebration cakes, each bake is made from scratch with thoughtfully sourced ingredients."
-        image="https://images.unsplash.com/photo-1572372642863-791f19d773f1"
+        image={photo("1495147466023-ac5c588e2e94", 1000)}
+        imageAlt="Rows of fruit tartlets topped with berries and edible flowers"
       />
 
-      <section className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-soft-white px-6 py-6 shadow-soft">
-          <div className="flex flex-wrap gap-3">
+      <div className="sticky top-[76px] z-30 bg-page pt-6">
+        <div className="wrap flex flex-col gap-3 border-b-2 border-ink/10 pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            role="group"
+            aria-label="Filter by category"
+            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-1"
+          >
             {categories.map((category) => (
               <button
                 key={category.id}
+                type="button"
+                aria-pressed={filters.category === category.id}
                 onClick={() => setFilters((prev) => ({ ...prev, category: category.id }))}
-                className={clsx(
-                  "rounded-full px-4 py-2 text-sm font-semibold transition",
-                  filters.category === category.id
-                    ? "bg-caramel text-soft-white"
-                    : "bg-white text-caramel shadow-sm hover:bg-caramel/10"
-                )}
+                className={clsx("chip", filters.category === category.id && "chip-on")}
               >
                 {category.name}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-[1fr_auto] gap-2 lg:w-[400px] lg:flex-none">
             <input
               type="search"
-              placeholder="Search pastries, flavors, or tags"
+              aria-label="Search the menu"
+              placeholder="Search the menu"
               value={filters.search}
               onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
-              className="rounded-full border border-transparent bg-white px-4 py-2 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
+              className="field !rounded-full !px-5"
             />
             <select
+              aria-label="Filter by tag"
               value={filters.tag ?? ""}
-              onChange={(event) =>
-                setFilters((prev) => ({ ...prev, tag: event.target.value || null }))
-              }
-              className="rounded-full border border-transparent bg-white px-4 py-2 text-sm text-cocoa focus:border-caramel focus:outline-none"
+              onChange={(event) => setFilters((prev) => ({ ...prev, tag: event.target.value || null }))}
+              className="field max-w-[10rem] !rounded-full !pl-5 !pr-10"
             >
               <option value="">All tags</option>
               {availableTags.map((tag) => (
@@ -97,40 +100,41 @@ export default function MenuPage() {
             </select>
           </div>
         </div>
+      </div>
 
-        <div className="grid gap-10">
-          {menuCategories.map((category) => {
-            const filteredItems = items.filter((item) => item.categoryId === category.id);
-            if (filters.category !== "all" && filters.category !== category.id) {
-              return null;
-            }
-            if (filteredItems.length === 0) {
-              return null;
-            }
-            return (
-              <div key={category.id} className="space-y-6">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="font-display text-2xl text-cocoa">{category.name}</h2>
-                    <p className="text-sm text-cocoa/70">{category.description}</p>
-                  </div>
-                </div>
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                  {filteredItems.map((item) => (
-                    <ProductCard key={item.id} item={item} category={category.name} />
-                  ))}
-                </div>
+      <div className="wrap space-y-20 pb-20 pt-12">
+        {menuCategories.map((category) => {
+          const filteredItems = items.filter((item) => item.categoryId === category.id);
+          if (filteredItems.length === 0) return null;
+          return (
+            <section key={category.id} aria-labelledby={`menu-${category.id}`}>
+              <h2 id={`menu-${category.id}`} className="h-section">
+                {category.name}
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-lg text-ink/80">{category.description}</p>
+              <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredItems.map((item) => (
+                  <ProductCard key={item.id} item={item} category={category.name} />
+                ))}
               </div>
-            );
-          })}
-        </div>
+            </section>
+          );
+        })}
 
         {items.length === 0 && (
-          <div className="rounded-3xl bg-cream px-6 py-10 text-center text-sm text-cocoa">
-            We couldn't find items matching your filters. Try adjusting your search or explore another category.
+          <div className="rounded-[2rem] bg-sugar px-6 py-16 text-center">
+            <h2 className="text-3xl">No bakes match that</h2>
+            <p className="mt-3 text-ink/85">Try a different word, or go back to the full menu.</p>
+            <button
+              type="button"
+              className="btn-primary mt-6"
+              onClick={() => setFilters({ category: "all", search: "", tag: null })}
+            >
+              Show everything
+            </button>
           </div>
         )}
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

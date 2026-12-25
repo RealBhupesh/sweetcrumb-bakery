@@ -4,12 +4,12 @@ A modern, conversion-focused website for **SweetCrumb Bakery**, showcasing handc
 
 ## ✨ Features
 
-- **Warm, artisanal design** with curated typography, soft color palette, and subtle motion.
+- **Bakery-box design** with a striped awning, icing scallops, chunky sign lettering, and full light and dark themes.
 - **Responsive layout** optimized for mobile, tablet, and desktop experiences.
 - **E-commerce ready** with cart management, customer details capture, and Stripe Checkout integration (optional via environment configuration).
 - **Dynamic menu browsing** with category filters, search, and tag refinement.
 - **Custom order workflow** supporting detailed inquiries, file uploads, and tasting requests.
-- **Testimonials carousel, Instagram feed, and gallery lightbox** to highlight community love.
+- **Testimonials, Instagram feed, and gallery lightbox** to highlight community love.
 - **Contact forms & newsletter signup** with serverless persistence using MongoDB (when configured) or local JSON storage fallback.
 - **Accessibility-minded** markup, color contrast, and semantic structure.
 
@@ -18,7 +18,6 @@ A modern, conversion-focused website for **SweetCrumb Bakery**, showcasing handc
 - [Next.js 14](https://nextjs.org/) (App Router)
 - [React 18](https://react.dev/)
 - [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/) for subtle animations
 - [Headless UI](https://headlessui.com/) for accessible dialogs & transitions
 - [Stripe](https://stripe.com/) checkout (optional)
 - [MongoDB](https://www.mongodb.com/) for data persistence (optional)

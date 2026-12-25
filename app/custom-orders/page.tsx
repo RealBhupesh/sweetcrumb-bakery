@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { bakery } from "@/lib/bakery";
+import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { galleryImages } from "@/data/gallery";
 
@@ -23,18 +25,39 @@ const flavors = [
   "Red Velvet Cocoa"
 ];
 
+const steps = [
+  { title: "Dream", description: "Share your celebration details, theme, and flavor cravings." },
+  { title: "Design", description: "We send sketches, tasting options, and a detailed quote." },
+  { title: "Delight", description: "Pick up at the bakery or schedule white-glove delivery and setup." }
+];
+
+const leadTimes = [
+  { name: "Signature cakes", time: "5–7 days" },
+  { name: "Tiered celebration cakes", time: "14 days" },
+  { name: "Dessert tables", time: "21 days" }
+];
+
+const recentDesigns = galleryImages.filter((image) => image.category === "cakes").slice(-3);
+
 export default function CustomOrdersPage() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "no-flavor">("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    // The API needs at least one flavor, which native validation can't enforce on a checkbox group.
+    if (!formData.has("flavorPreferences")) {
+      setStatus("no-flavor");
+      return;
+    }
+
     setStatus("idle");
     setIsSubmitting(true);
 
     try {
-      const form = event.currentTarget;
-      const formData = new FormData(form);
       const response = await fetch("/api/custom-orders", {
         method: "POST",
         body: formData
@@ -55,195 +78,168 @@ export default function CustomOrdersPage() {
   };
 
   return (
-    <div className="space-y-16">
+    <>
       <PageHero
-        title="Custom cakes & dessert tables"
+        title="Custom cakes and dessert tables"
         description="Share your celebration dreams and our cake artists will craft a centerpiece with handcrafted sugar florals, bespoke flavors, and flawless finishes."
-        image="https://images.unsplash.com/photo-1525755662778-989d0524087e"
+        image={photo("1535141192574-5d4897c12636", 1000)}
+        imageAlt="Three-tier white cake covered in fresh berries"
       />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl bg-soft-white px-8 py-10 shadow-soft">
-          <div className="space-y-2">
-            <h2 className="font-display text-2xl text-cocoa">Tell us about your event</h2>
-            <p className="text-sm text-cocoa/70">
-              We recommend submitting custom cake inquiries at least two weeks in advance. Our team responds within 48 hours with a personalized design proposal and quote.
+      <section className="wrap py-14 sm:py-20">
+        <h2 className="h-section">How it works</h2>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {steps.map((step) => (
+            <li key={step.title} className="border-t-4 border-cherry pt-5">
+              <h3 className="text-3xl">{step.title}</h3>
+              <p className="mt-2 text-lg text-ink/85">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="wrap grid gap-12 pb-20 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+        <form onSubmit={handleSubmit} className="grid gap-7 self-start rounded-[2rem] bg-sugar p-6 sm:p-10">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Tell us about your event</h2>
+            <p className="mt-3 text-ink/85">
+              Please get in touch at least two weeks ahead. We respond within 48 hours with a design proposal and quote.
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="grid gap-2 text-sm">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="label">
               Name
-              <input
-                name="name"
-                type="text"
-                required
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-                placeholder="Your full name"
-              />
+              <input name="name" type="text" autoComplete="name" required minLength={2} className="field" />
             </label>
-            <label className="grid gap-2 text-sm">
+            <label className="label">
               Email
-              <input
-                name="email"
-                type="email"
-                required
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-                placeholder="hello@sweetcrumb.com"
-              />
+              <input name="email" type="email" autoComplete="email" required className="field" />
             </label>
-            <label className="grid gap-2 text-sm">
-              Phone number
-              <input
-                name="phone"
-                type="tel"
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-                placeholder="(555) 123-4567"
-              />
+            <label className="label">
+              Phone (optional)
+              <input name="phone" type="tel" autoComplete="tel" className="field" />
             </label>
-            <label className="grid gap-2 text-sm">
-              Occasion type
-              <select
-                name="occasion"
-                required
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa focus:border-caramel focus:outline-none"
-              >
+            <label className="label">
+              Occasion
+              <select name="occasion" required className="field">
                 {occasions.map((occasion) => (
                   <option key={occasion}>{occasion}</option>
                 ))}
               </select>
             </label>
-            <label className="grid gap-2 text-sm">
+            <label className="label">
               Event date
-              <input
-                name="eventDate"
-                type="date"
-                required
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa focus:border-caramel focus:outline-none"
-              />
+              <input name="eventDate" type="date" required className="field" />
             </label>
-            <label className="grid gap-2 text-sm">
+            <label className="label">
               Number of servings
-              <input
-                name="servings"
-                type="number"
-                min={10}
-                required
-                className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa focus:border-caramel focus:outline-none"
-                placeholder="e.g., 75"
-              />
+              <input name="servings" type="number" min={10} required className="field" placeholder="e.g. 75" />
             </label>
           </div>
 
-          <label className="grid gap-2 text-sm">
-            Flavor preferences
+          <fieldset>
+            <legend className="label mb-2">Flavors you love (pick at least one)</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {flavors.map((flavor) => (
-                <label key={flavor} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm text-cocoa shadow-inner">
-                  <input type="checkbox" name="flavorPreferences" value={flavor} className="rounded border-caramel text-caramel focus:ring-caramel" />
+                <label
+                  key={flavor}
+                  className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-2xl border-2 border-transparent bg-page px-4 py-2.5 transition has-[:checked]:border-cherry"
+                >
+                  <input type="checkbox" name="flavorPreferences" value={flavor} className="check" />
                   {flavor}
                 </label>
               ))}
             </div>
-          </label>
+          </fieldset>
 
-          <label className="grid gap-2 text-sm">
-            Design inspiration & notes
+          <label className="label">
+            Design inspiration and notes
             <textarea
               name="notes"
               rows={4}
-              className="w-full rounded-3xl border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-              placeholder="Tell us about your theme, colors, or must-have flavors."
+              className="field"
+              placeholder="Your theme, colors, or must-have details"
             />
           </label>
 
-          <label className="grid gap-2 text-sm">
-            Design reference upload
+          <label className="label">
+            Reference image or PDF (optional)
             <input
               name="designReference"
               type="file"
               accept="image/*,application/pdf"
-              className="rounded-full border border-dashed border-caramel/40 bg-white px-4 py-3 text-sm text-cocoa file:mr-4 file:rounded-full file:border-0 file:bg-caramel file:px-4 file:py-2 file:text-sm file:font-semibold file:text-soft-white"
+              className="field cursor-pointer border-dashed file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-cherry file:px-4 file:py-1.5 file:font-bold file:text-on-cherry"
             />
-            <span className="text-xs text-cocoa/60">Attach sketches, inspiration boards, or color palettes (optional).</span>
           </label>
 
-          <div className="flex items-center justify-between rounded-3xl bg-white px-6 py-4 text-sm text-cocoa">
-            <label className="flex items-center gap-3">
-              <input type="checkbox" name="tastingRequested" className="rounded border-caramel text-caramel focus:ring-caramel" />
-              Schedule a tasting flight (recommended for weddings)
+          <div className="grid items-end gap-5 sm:grid-cols-2">
+            <label className="label">
+              Best way to reach you
+              <select name="preferredContact" className="field" defaultValue="email">
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="text">Text</option>
+              </select>
             </label>
-            <select
-              name="preferredContact"
-              className="rounded-full border border-transparent bg-cream px-4 py-2 text-sm text-cocoa focus:border-caramel focus:outline-none"
-              defaultValue="email"
-            >
-              <option value="email">Contact by email</option>
-              <option value="phone">Contact by phone</option>
-              <option value="text">Contact by text</option>
-            </select>
+            <label className="flex min-h-[48px] cursor-pointer items-center gap-3">
+              <input type="checkbox" name="tastingRequested" className="check" />
+              Book me a tasting (great for weddings)
+            </label>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-full bg-caramel px-6 py-3 text-sm font-semibold text-soft-white transition hover:bg-caramel/90 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {isSubmitting ? "Sending your request..." : "Submit custom order request"}
+          <button type="submit" disabled={isSubmitting} className="btn-primary">
+            {isSubmitting ? "Sending your request…" : "Send my request"}
           </button>
 
-          {status === "success" && (
-            <p className="rounded-3xl bg-cream px-4 py-3 text-sm text-cocoa">
-              Thank you! Our design concierge will reach out within 48 hours to finalize details.
-            </p>
-          )}
-          {status === "error" && (
-            <p className="rounded-3xl bg-blush/40 px-4 py-3 text-sm text-cocoa">
-              We couldn't send your request. Please try again or call us at (555) 123-4567.
-            </p>
-          )}
+          <div role="status">
+            {status === "success" && (
+              <p className="note-ok">Thank you! We’ll reach out within 48 hours to finalize the details.</p>
+            )}
+            {status === "no-flavor" && <p className="note-error">Please pick at least one flavor you love.</p>}
+            {status === "error" && (
+              <p className="note-error">
+                We couldn’t send your request. Please try again or call us at {bakery.phone}.
+              </p>
+            )}
+          </div>
         </form>
 
-        <aside className="space-y-8">
-          <div className="rounded-3xl bg-cocoa px-8 py-10 text-soft-white shadow-soft">
-            <h3 className="font-display text-2xl">How custom orders work</h3>
-            <ol className="mt-6 space-y-4 text-sm text-cream/90">
-              <li>
-                <span className="font-semibold text-soft-white">1. Dream.</span> Share your celebration details, theme, and flavor cravings.
-              </li>
-              <li>
-                <span className="font-semibold text-soft-white">2. Design.</span> We send sketches, tasting options, and a detailed quote.
-              </li>
-              <li>
-                <span className="font-semibold text-soft-white">3. Delight.</span> Pick up at the bakery or schedule white-glove delivery and setup.
-              </li>
-            </ol>
-            <div className="mt-8 rounded-2xl bg-soft-white/15 px-5 py-4 text-sm text-cream/80">
-              <p>Need something sooner? Call us — we hold a few rush order slots each week.</p>
-            </div>
+        <aside className="space-y-10">
+          <div className="rounded-[2rem] bg-custard p-7 sm:p-8">
+            <h2 className="text-3xl">Lead times</h2>
+            <dl className="mt-4">
+              {leadTimes.map((item) => (
+                <div key={item.name} className="border-t-2 border-ink/15 py-3.5">
+                  <dt>{item.name}</dt>
+                  <dd className="font-display text-2xl leading-tight">{item.time}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="border-t-2 border-ink/15 pt-4">
+              Need it sooner? We hold a few rush slots each week. Call{" "}
+              <a href={bakery.phoneHref} className="link">
+                {bakery.phone}
+              </a>
+              .
+            </p>
           </div>
 
-          <div className="space-y-6">
-            <h3 className="font-display text-xl text-cocoa">A peek at recent designs</h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {galleryImages.slice(0, 6).map((image) => (
-                <div key={image.id} className="relative h-48 overflow-hidden rounded-3xl shadow-soft">
-                  <Image src={image.src} alt={image.alt} fill className="object-cover" />
+          <div>
+            <h2 className="text-3xl">Recent designs</h2>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              {recentDesigns.map((image, index) => (
+                <div
+                  key={image.id}
+                  className={`relative overflow-hidden rounded-3xl bg-sugar ${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[3/4]"}`}
+                >
+                  <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="(min-width: 1024px) 420px, 100vw" />
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="rounded-3xl bg-cream px-8 py-8 text-sm text-cocoa">
-            <h3 className="font-display text-xl text-cocoa">Lead times</h3>
-            <ul className="mt-4 space-y-3">
-              <li><span className="font-semibold">Signature cakes:</span> 5-7 days notice</li>
-              <li><span className="font-semibold">Tiered celebration cakes:</span> 14 days notice</li>
-              <li><span className="font-semibold">Dessert tables:</span> 21 days notice</li>
-            </ul>
-          </div>
         </aside>
       </section>
-    </div>
+    </>
   );
 }

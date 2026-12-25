@@ -1,13 +1,15 @@
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-24 sm:px-6 lg:px-8">
-      <h1 className="font-display text-4xl text-cocoa">Privacy Policy</h1>
-      <p className="text-sm text-cocoa/75">
-        SweetCrumb Bakery respects your privacy. We use your information solely to respond to inquiries, fulfill orders, and share updates when you opt in. We never sell or share your personal data with third parties.
-      </p>
-      <p className="text-sm text-cocoa/75">
-        Data collected through our contact, order, and newsletter forms is stored securely. You can request deletion of your information at any time by emailing hello@sweetcrumbbakery.com.
-      </p>
+    <div className="wrap py-16 sm:py-24">
+      <h1 className="text-[2.5rem] sm:text-6xl">Privacy policy</h1>
+      <div className="mt-8 max-w-[65ch] space-y-5 text-lg text-ink/85">
+        <p>
+          SweetCrumb Bakery respects your privacy. We use your information solely to respond to inquiries, fulfill orders, and share updates when you opt in. We never sell or share your personal data with third parties.
+        </p>
+        <p>
+          Data collected through our contact, order, and newsletter forms is stored securely. You can request deletion of your information at any time by emailing hello@sweetcrumbbakery.com.
+        </p>
+      </div>
     </div>
   );
 }

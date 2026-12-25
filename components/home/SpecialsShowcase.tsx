@@ -1,47 +1,43 @@
-"use client";
-
 import Image from "next/image";
 import { todaysSpecials } from "@/data/menu";
+import { AddToCartButton } from "@/components/ui/AddToCartButton";
 
 export function SpecialsShowcase() {
   return (
-    <section className="relative bg-white/80 py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(195,142,112,0.12),transparent_55%)]" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 pb-10 text-center">
-          <span className="text-xs uppercase tracking-[0.4em] text-caramel">Today’s Specials</span>
-          <h2 className="font-display text-3xl font-semibold text-cocoa sm:text-4xl">
-            Limited-batch bakes fresh from our ovens
-          </h2>
-          <p className="mx-auto max-w-2xl text-sm text-cocoa/70">
-            These handcrafted delights change with the seasons and sell out fast. Order ahead or drop by early to secure a bite.
+    <section className="py-16 sm:py-24">
+      <div className="wrap">
+        <div className="max-w-2xl">
+          <h2 className="h-section">Today’s specials</h2>
+          <p className="mt-3 text-lg text-ink/80">
+            Small batches that change with the seasons and sell out fast. Order ahead, or drop by early.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {todaysSpecials.map((special) => (
-            <article
-              key={special.id}
-              className="group relative overflow-hidden rounded-3xl bg-soft-white shadow-soft transition hover:-translate-y-2 hover:shadow-2xl"
-            >
-              <div className="relative h-64 w-full overflow-hidden">
+            <article key={special.id} className="grid overflow-hidden rounded-[2rem] bg-custard sm:grid-cols-2">
+              <div className="relative min-h-[260px] sm:min-h-[380px]">
                 <Image
                   src={special.image}
                   alt={special.title}
                   fill
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
                 />
               </div>
-              <div className="space-y-4 px-6 py-6">
-                <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-caramel">
-                  <span>{special.available}</span>
-                  <span>${special.price.toFixed(2)}</span>
-                </div>
-                <h3 className="font-display text-2xl text-cocoa">{special.title}</h3>
-                <p className="text-sm text-cocoa/75">{special.description}</p>
-                <button className="rounded-full border border-caramel px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-caramel transition hover:bg-caramel hover:text-soft-white">
-                  Reserve now
-                </button>
+              <div className="flex flex-col items-start p-7">
+                <p className="font-bold text-cherry">{special.available}</p>
+                <h3 className="mt-2 text-3xl">{special.title}</h3>
+                <p className="mt-3 text-ink/85">{special.description}</p>
+                <p className="mb-5 mt-auto pt-6 font-display text-4xl leading-none">${special.price.toFixed(2)}</p>
+                <AddToCartButton
+                  item={{
+                    id: special.id,
+                    name: special.title,
+                    price: special.price,
+                    category: "Today’s specials",
+                    image: special.image
+                  }}
+                />
               </div>
             </article>
           ))}

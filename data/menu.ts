@@ -1,3 +1,5 @@
+import { photo } from "@/lib/images";
+
 export type MenuItem = {
   id: string;
   name: string;
@@ -25,7 +27,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Vanilla Bean Berry Bliss",
         description: "Fluffy vanilla bean sponge layered with mascarpone cream and macerated berries.",
         price: 58,
-        image: "https://images.unsplash.com/photo-1526019102199-2eee09a817db",
+        image: photo("1565958011703-44f9829ba187"),
         tags: ["best seller", "signature"]
       },
       {
@@ -33,7 +35,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Double Chocolate Fudge",
         description: "Moist dark chocolate cake with silky ganache and salted cocoa nib crunch.",
         price: 62,
-        image: "https://images.unsplash.com/photo-1548372291-3bdb6c7e76c8",
+        image: photo("1578985545062-69928b1d9587"),
         tags: ["chocolate", "crowd favorite"]
       },
       {
@@ -41,7 +43,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Spiced Carrot Garden",
         description: "Carrot cake with warm spices, toasted pecans, and tangy cream cheese frosting.",
         price: 54,
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
+        image: photo("1602095459485-3dc39c9b79f2"),
         tags: ["gluten-friendly"]
       }
     ]
@@ -56,7 +58,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Parisian Butter Croissant",
         description: "24-layer croissant with caramelized exterior and honeycomb crumb.",
         price: 4.5,
-        image: "https://images.unsplash.com/photo-1525755662778-989d0524087e",
+        image: photo("1623334044303-241021148842"),
         tags: ["morning favorite"]
       },
       {
@@ -64,7 +66,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Cinnamon Sugar Cruffin",
         description: "Croissant muffin rolled in cinnamon sugar and filled with Madagascar vanilla cream.",
         price: 6,
-        image: "https://images.unsplash.com/photo-1604908814110-61f70820fd2d",
+        image: photo("1509365465985-25d11c17e812"),
         tags: ["seasonal"]
       },
       {
@@ -72,7 +74,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Summer Berry Danish",
         description: "Lemon mascarpone filling topped with macerated strawberries and blueberries.",
         price: 5.5,
-        image: "https://images.unsplash.com/photo-1604908177082-df7c29abcf0f",
+        image: photo("1756137945093-9734225285ac"),
         tags: ["seasonal", "fruit forward"]
       }
     ]
@@ -87,7 +89,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Country Sourdough",
         description: "48-hour fermented loaf with caramelized crust and tender crumb.",
         price: 9,
-        image: "https://images.unsplash.com/photo-1514996937319-344454492b37",
+        image: photo("1586444248902-2f64eddc13df"),
         tags: ["daily", "vegan"]
       },
       {
@@ -95,7 +97,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Seeded Rye",
         description: "Sprouted rye loaf studded with sunflower, flax, and sesame seeds.",
         price: 8,
-        image: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3",
+        image: photo("1509440159596-0249088772ff"),
         tags: ["fiber rich"]
       },
       {
@@ -103,7 +105,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Brioche Pull-Apart",
         description: "Feather-soft brioche brushed with brown sugar butter glaze.",
         price: 11,
-        image: "https://images.unsplash.com/photo-1598373182133-66d63bd8227d",
+        image: photo("1775172258063-8f20e384503c"),
         tags: ["weekend special"]
       }
     ]
@@ -118,7 +120,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Sea Salt Chocolate Chunk",
         description: "Brown-butter dough loaded with dark chocolate and Maldon salt flakes.",
         price: 3.5,
-        image: "https://images.unsplash.com/photo-1548365328-5473d2d71350",
+        image: photo("1499636136210-6f4ee915583e"),
         tags: ["best seller"]
       },
       {
@@ -126,7 +128,7 @@ export const menuCategories: MenuCategory[] = [
         name: "White Chocolate Macadamia",
         description: "Soft-baked cookie with roasted macadamias and vanilla bean glaze.",
         price: 3.25,
-        image: "https://images.unsplash.com/photo-1619424238789-25bba9e9dc38",
+        image: photo("1532499016263-f2c3e89de9cd"),
         tags: ["gluten-friendly"]
       },
       {
@@ -134,7 +136,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Brown Sugar Snickerdoodle",
         description: "Cinnamon-swirled cookie rolled in caramelized sugar crystals.",
         price: 3,
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
+        image: photo("1558961363-fa8fdf82db35"),
         tags: ["nut-free"]
       }
     ]
@@ -149,7 +151,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Floral Buttercream Cake",
         description: "Choose your sponge, filling, and florals for an unforgettable centerpiece.",
         price: 95,
-        image: "https://images.unsplash.com/photo-1525755662778-989d0524087e",
+        image: photo("1562777717-dc6984f65a63"),
         tags: ["customizable"]
       },
       {
@@ -157,7 +159,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Dessert Table Ensemble",
         description: "Curated selection of bite-sized treats for showers, weddings, and corporate events.",
         price: 185,
-        image: "https://images.unsplash.com/photo-1526080676457-4544bf0eb39b",
+        image: photo("1729875750085-3690d6be8650"),
         tags: ["event"]
       }
     ]
@@ -169,7 +171,7 @@ export const todaysSpecials = [
     id: "special-roasted-pear",
     title: "Roasted Pear Frangipane Tart",
     description: "Buttery tart shell filled with almond frangipane, spiced pears, and cider glaze.",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
+    image: photo("1562007908-17c67e878c88"),
     price: 32,
     available: "Today only"
   },
@@ -177,7 +179,7 @@ export const todaysSpecials = [
     id: "special-maple-latte",
     title: "Maple Pecan Latte",
     description: "House espresso with toasted pecan milk, maple drizzle, and nutmeg dust.",
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+    image: photo("1541167760496-1628856ab772"),
     price: 6.5,
     available: "Limited batch"
   }
