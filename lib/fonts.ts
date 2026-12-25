@@ -1,14 +1,14 @@
-import { Lato, Playfair_Display } from "next/font/google";
+import { Caprasimo, Figtree } from "next/font/google";
 
-export const headingFont = Playfair_Display({
+export const headingFont = Caprasimo({
   subsets: ["latin"],
   variable: "--font-heading",
-  display: "swap"
+  display: "swap",
+  weight: "400"
 });
 
-export const bodyFont = Lato({
+export const bodyFont = Figtree({
   subsets: ["latin"],
   variable: "--font-body",
-  display: "swap",
-  weight: ["300", "400", "700"],
+  display: "swap"
 });

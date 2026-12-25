@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Dialog } from "@headlessui/react";
+import { photo } from "@/lib/images";
 import clsx from "clsx";
 import { PageHero } from "@/components/sections/PageHero";
 import { galleryImages } from "@/data/gallery";
@@ -23,66 +24,74 @@ export default function GalleryPage() {
   const filteredImages = galleryImages.filter((image) => filter === "all" || image.category === filter);
 
   return (
-    <div className="space-y-12">
+    <>
       <PageHero
         title="A look inside SweetCrumb"
         description="Step into our warm, sunlit bakery where butter layers puff, bread cools on racks, and celebrations are crafted by hand."
-        image="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0"
+        image={photo("1621303837174-89787a7d4729", 1000)}
+        imageAlt="Pink drip cake with an ice cream cone on top"
       />
 
-      <section className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap justify-center gap-3">
+      <section className="wrap py-14 sm:py-20" aria-label="Photos">
+        <div
+          role="group"
+          aria-label="Filter photos"
+          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8"
+        >
           {filterOptions.map((option) => (
             <button
               key={option.id}
+              type="button"
+              aria-pressed={filter === option.id}
               onClick={() => setFilter(option.id)}
-              className={clsx(
-                "rounded-full px-5 py-2 text-sm font-semibold transition",
-                filter === option.id
-                  ? "bg-caramel text-soft-white"
-                  : "bg-soft-white text-caramel shadow-soft hover:bg-caramel/10"
-              )}
+              className={clsx("chip", filter === option.id && "chip-on")}
             >
               {option.name}
             </button>
           ))}
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredImages.map((image) => (
+        <div
+          className={clsx(
+            "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4",
+            filter === "all" && "grid-flow-dense"
+          )}
+        >
+          {filteredImages.map((image, index) => (
             <button
               key={image.id}
+              type="button"
               onClick={() => setSelectedImage(image)}
-              className="group relative h-72 overflow-hidden rounded-3xl bg-white shadow-soft"
+              aria-label={`Enlarge photo: ${image.alt}`}
+              className={clsx(
+                "group relative overflow-hidden rounded-3xl bg-sugar",
+                filter === "all" && index >= filteredImages.length - 2 ? "col-span-2 aspect-[2/1]" : "aspect-square",
+                filter === "all" && (index === 0 || index === 7) && "col-span-2 row-span-2"
+              )}
             >
-              <Image src={image.src} alt={image.alt} fill className="object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-cocoa/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-              <span className="absolute bottom-4 left-4 text-left text-sm font-semibold text-soft-white drop-shadow">
-                {image.alt}
-              </span>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover transition duration-700 group-hover:scale-105"
+                sizes="(min-width: 1024px) 600px, 50vw"
+              />
             </button>
           ))}
         </div>
       </section>
 
       <Dialog open={selectedImage !== null} onClose={() => setSelectedImage(null)} className="relative z-50">
-        <div className="fixed inset-0 bg-black/60" aria-hidden="true" />
+        <div className="fixed inset-0 bg-jam/90" aria-hidden="true" />
         <div className="fixed inset-0 flex items-center justify-center p-4">
           {selectedImage && (
-            <Dialog.Panel className="relative max-w-4xl overflow-hidden rounded-3xl bg-soft-white shadow-2xl">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                width={selectedImage.width}
-                height={selectedImage.height}
-                className="h-full w-full object-cover"
-              />
-              <div className="p-6 text-sm text-cocoa">
-                <p className="font-semibold">{selectedImage.alt}</p>
-                <button
-                  className="mt-4 rounded-full bg-caramel px-4 py-2 text-sm font-semibold text-soft-white hover:bg-caramel/90"
-                  onClick={() => setSelectedImage(null)}
-                >
+            <Dialog.Panel className="w-full max-w-3xl overflow-hidden rounded-[2rem] bg-page text-ink">
+              <div className="relative h-[70vh] bg-sugar">
+                <Image src={selectedImage.src} alt={selectedImage.alt} fill className="object-cover" sizes="768px" />
+              </div>
+              <div className="flex items-center justify-between gap-4 p-5 sm:px-7">
+                <Dialog.Title className="text-xl sm:text-2xl">{selectedImage.alt}</Dialog.Title>
+                <button type="button" className="btn-primary flex-none" onClick={() => setSelectedImage(null)}>
                   Close
                 </button>
               </div>
@@ -90,6 +99,6 @@ export default function GalleryPage() {
           )}
         </div>
       </Dialog>
-    </div>
+    </>
   );
 }

@@ -1,32 +1,42 @@
-"use client";
-
-import Link from "next/link";
+import Image from "next/image";
+import { bakery } from "@/lib/bakery";
+import { photo } from "@/lib/images";
 
 export function VisitCallout() {
   return (
-    <section className="relative overflow-hidden py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(203,164,140,0.25),transparent_60%)]" />
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-[3rem] bg-cocoa px-10 py-16 text-center text-soft-white shadow-soft">
-        <span className="text-xs uppercase tracking-[0.4em] text-cream/70">Drop by and say hi</span>
-        <h2 className="font-display text-3xl font-semibold">The oven is always on & the espresso is always flowing</h2>
-        <p className="max-w-2xl text-sm text-cream/80">
-          Visit us at 245 Artisan Lane in Willowbrook. Order ahead for a quick pick up or stay for a latte and lazy morning with friends.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="https://maps.google.com/?q=SweetCrumb+Bakery+Willowbrook"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-soft-white px-6 py-3 text-sm font-semibold text-caramel transition hover:bg-cream"
-          >
-            Get Directions
-          </Link>
-          <Link
-            href="tel:+15551234567"
-            className="rounded-full border border-soft-white px-6 py-3 text-sm font-semibold text-soft-white transition hover:bg-soft-white/10"
-          >
-            Call the bakery
-          </Link>
+    <section className="wrap pb-20">
+      <div className="grid overflow-hidden rounded-[2rem] bg-awning text-white lg:grid-cols-[1fr_1.1fr]">
+        <div className="p-8 sm:p-12 lg:py-16">
+          <h2 className="h-section">The oven’s on. Come on in.</h2>
+          <p className="mt-4 text-lg">
+            Find us at {bakery.address} in Willowbrook. Order ahead for a quick pickup, or stay for a latte and a lazy
+            morning with friends.
+          </p>
+          <dl className="mt-7 space-y-2">
+            {bakery.hours.map((slot) => (
+              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-b border-white/30 pb-2">
+                <dt className="font-bold">{slot.days}</dt>
+                <dd>{slot.time}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={bakery.mapsHref} target="_blank" rel="noreferrer" className="btn-butter">
+              Get directions
+            </a>
+            <a href={bakery.phoneHref} className="btn border-2 border-current hover:bg-white hover:text-jam">
+              Call {bakery.phone}
+            </a>
+          </div>
+        </div>
+        <div className="relative min-h-[300px]">
+          <Image
+            src={photo("1534432182912-63863115e106", 1600)}
+            alt="Bakery counter piled with cakes, buns and pastries"
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 640px, 100vw"
+          />
         </div>
       </div>
     </section>

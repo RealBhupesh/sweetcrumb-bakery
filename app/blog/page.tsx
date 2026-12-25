@@ -1,40 +1,57 @@
 import Image from "next/image";
-import Link from "next/link";
+import clsx from "clsx";
+import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { blogPosts } from "@/data/blogPosts";
 
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 export default function BlogPage() {
   return (
-    <div className="space-y-16">
+    <>
       <PageHero
         title="Fresh from the oven journal"
         description="Baking tips, behind-the-scenes stories, and seasonal specials from the SweetCrumb team."
-        image="https://images.unsplash.com/photo-1470337458703-46ad1756a187"
+        image={photo("1509365465985-25d11c17e812", 1000)}
+        imageAlt="Cinnamon swirl buns scattered with pearl sugar"
       />
 
-      <section className="mx-auto max-w-5xl space-y-10 px-4 sm:px-6 lg:px-8">
-        {blogPosts.map((post) => (
-          <article key={post.slug} className="overflow-hidden rounded-3xl bg-soft-white shadow-soft">
-            <div className="relative h-72 w-full overflow-hidden">
-              <Image src={post.image} alt={post.title} fill className="object-cover" />
+      <div className="wrap space-y-16 py-16 sm:space-y-24 sm:py-24">
+        {blogPosts.map((post, index) => (
+          <article key={post.slug} id={post.slug} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <div
+              className={clsx(
+                "relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sugar",
+                index % 2 === 1 && "lg:order-2"
+              )}
+            >
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 560px, 100vw"
+              />
             </div>
-            <div className="space-y-4 px-6 py-6">
-              <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.3em] text-caramel">
-                <span>{new Date(post.publishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
-                <span>•</span>
-                <span>{post.author}</span>
-              </div>
-              <h2 className="font-display text-2xl text-cocoa">{post.title}</h2>
-              <p className="text-sm text-cocoa/75">{post.excerpt}</p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-caramel">
+            <div>
+              <p className="font-bold text-cherry">
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>, by {post.author}
+              </p>
+              <h2 className="h-section mt-3">{post.title}</h2>
+              <p className="mt-4 text-xl leading-relaxed">{post.excerpt}</p>
+              <p className="mt-4 max-w-[62ch] text-ink/80">{post.content}</p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-caramel/10 px-3 py-1">#{tag}</span>
+                  <li key={tag} className="rounded-full bg-sugar px-4 py-1 text-[15px] font-bold first-letter:uppercase">
+                    {tag}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </article>
         ))}
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

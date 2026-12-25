@@ -14,6 +14,9 @@ export type CartItem = {
 type CartContextValue = {
   items: CartItem[];
   subtotal: number;
+  count: number;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
   addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
   updateQuantity: (id: string, quantity: number) => void;
   removeItem: (id: string) => void;
@@ -26,6 +29,7 @@ const STORAGE_KEY = "sweetcrumb-cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -80,12 +84,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return {
       items,
       subtotal: items.reduce((total, item) => total + item.price * item.quantity, 0),
+      count: items.reduce((total, item) => total + item.quantity, 0),
+      isOpen,
+      setIsOpen,
       addItem,
       updateQuantity,
       removeItem,
       clearCart
     };
-  }, [items]);
+  }, [items, isOpen]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

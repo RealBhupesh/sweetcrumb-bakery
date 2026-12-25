@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { bakery } from "@/lib/bakery";
+import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 
 export default function ContactPage() {
@@ -9,11 +11,12 @@ export default function ContactPage() {
 
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setStatus("idle");
     setIsSubmitting(true);
 
     try {
-      const formData = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const formData = Object.fromEntries(new FormData(form).entries());
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -24,7 +27,7 @@ export default function ContactPage() {
         throw new Error("Unable to submit");
       }
 
-      event.currentTarget.reset();
+      form.reset();
       setStatus("success");
     } catch (error) {
       console.error(error);
@@ -35,111 +38,93 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="space-y-16">
+    <>
       <PageHero
-        title="Visit SweetCrumb Bakery"
-        description="We’re located in the heart of Willowbrook with cozy seating, friendly baristas, and the scent of warm bread welcoming you inside."
-        image="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17"
+        title="Come by and say hello"
+        description="We’re in the heart of Willowbrook with cozy seating, friendly baristas, and the scent of warm bread welcoming you inside."
+        image={photo("1541167760496-1628856ab772", 1000)}
+        imageAlt="Barista pouring latte art into a white cup"
       />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-        <div className="space-y-6">
-          <h2 className="font-display text-3xl text-cocoa">We'd love to hear from you</h2>
-          <p className="text-sm text-cocoa/70">
-            Reach out with catering requests, allergy questions, employment inquiries, or just to say hello. Our friendly team is here to help.
-          </p>
-          <div className="rounded-3xl bg-soft-white px-6 py-6 shadow-soft">
-            <h3 className="text-lg font-semibold text-cocoa">Bakery hours</h3>
-            <ul className="mt-3 space-y-2 text-sm text-cocoa/75">
-              <li>Monday – Friday: 7:00 AM – 6:00 PM</li>
-              <li>Saturday: 8:00 AM – 5:00 PM</li>
-              <li>Sunday: 8:00 AM – 2:00 PM</li>
-            </ul>
-            <div className="mt-6 space-y-2 text-sm text-cocoa/75">
-              <p>Phone: <a className="font-semibold text-caramel" href="tel:+15551234567">(555) 123-4567</a></p>
-              <p>Email: <a className="font-semibold text-caramel" href="mailto:hello@sweetcrumbbakery.com">hello@sweetcrumbbakery.com</a></p>
-              <p>Address: 245 Artisan Lane, Willowbrook, NY 11201</p>
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-3xl shadow-soft">
+      <section className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <h2 className="h-section">Find us</h2>
+          <address className="mt-4 text-lg not-italic text-ink/85">
+            {bakery.address}, {bakery.city}
+            <br />
+            <a className="link inline-block py-1.5" href={bakery.phoneHref}>
+              {bakery.phone}
+            </a>
+            <br />
+            <a className="link inline-block break-all py-1.5" href={`mailto:${bakery.email}`}>
+              {bakery.email}
+            </a>
+          </address>
+
+          <h3 className="mt-8 text-2xl">Opening hours</h3>
+          <dl className="mt-3 border-t-2 border-ink/10">
+            {bakery.hours.map((slot) => (
+              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-b-2 border-ink/10 py-3">
+                <dt className="font-bold">{slot.days}</dt>
+                <dd>{slot.time}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 overflow-hidden rounded-[2rem] bg-sugar">
             <iframe
-              title="SweetCrumb Bakery location"
+              title="Map showing SweetCrumb Bakery"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.692095958541!2d-73.99260181116742!3d40.73061047129022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQzJzUwLjIiTiA3M8KwNTknMjEuNCJX!5e0!3m2!1sen!2sus!4v1635708492432!5m2!1sen!2sus"
               width="100%"
               height="320"
               loading="lazy"
               allowFullScreen
+              className="block border-0"
             />
           </div>
+          <a href={bakery.mapsHref} target="_blank" rel="noreferrer" className="btn-outline mt-5">
+            Get directions
+          </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl bg-soft-white px-8 py-10 shadow-soft">
-          <div className="space-y-2">
-            <h3 className="font-display text-2xl text-cocoa">Send us a message</h3>
-            <p className="text-sm text-cocoa/70">
-              Whether you need a custom cake or have a question about our ingredients, we’ll reply within one business day.
+        <form onSubmit={handleSubmit} className="grid content-start gap-5 self-start rounded-[2rem] bg-sugar p-6 sm:p-10">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Send us a message</h2>
+            <p className="mt-3 text-ink/85">
+              Catering, allergies, jobs, or just to say hello. We’ll reply within one business day.
             </p>
           </div>
-          <label className="grid gap-2 text-sm">
+          <label className="label">
             Name
-            <input
-              type="text"
-              name="name"
-              required
-              className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-              placeholder="Your name"
-            />
+            <input type="text" name="name" autoComplete="name" required minLength={2} className="field" />
           </label>
-          <label className="grid gap-2 text-sm">
+          <label className="label">
             Email
-            <input
-              type="email"
-              name="email"
-              required
-              className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-              placeholder="you@example.com"
-            />
+            <input type="email" name="email" autoComplete="email" required className="field" />
           </label>
-          <label className="grid gap-2 text-sm">
-            Phone
-            <input
-              type="tel"
-              name="phone"
-              className="rounded-full border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-              placeholder="(optional)"
-            />
+          <label className="label">
+            Phone (optional)
+            <input type="tel" name="phone" autoComplete="tel" className="field" />
           </label>
-          <label className="grid gap-2 text-sm">
+          <label className="label">
             How can we help?
-            <textarea
-              name="message"
-              rows={5}
-              required
-              className="w-full rounded-3xl border border-transparent bg-white px-4 py-3 text-sm text-cocoa placeholder:text-caramel/50 focus:border-caramel focus:outline-none"
-              placeholder="Share details so we can best support you."
-            />
+            <textarea name="message" rows={5} required minLength={10} className="field" />
           </label>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-full bg-caramel px-6 py-3 text-sm font-semibold text-soft-white transition hover:bg-caramel/90 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {isSubmitting ? "Sending..." : "Submit message"}
+          <button type="submit" disabled={isSubmitting} className="btn-primary">
+            {isSubmitting ? "Sending…" : "Send message"}
           </button>
 
-          {status === "success" && (
-            <p className="rounded-3xl bg-cream px-4 py-3 text-sm text-cocoa">
-              Thank you! We’ll be in touch shortly.
-            </p>
-          )}
-          {status === "error" && (
-            <p className="rounded-3xl bg-blush/40 px-4 py-3 text-sm text-cocoa">
-              We couldn't send your message. Please try again or call us directly.
-            </p>
-          )}
+          <div role="status">
+            {status === "success" && <p className="note-ok">Thank you! We’ll be in touch shortly.</p>}
+            {status === "error" && (
+              <p className="note-error">
+                We couldn’t send your message. Please try again or call us at {bakery.phone}.
+              </p>
+            )}
+          </div>
         </form>
       </section>
-    </div>
+    </>
   );
 }

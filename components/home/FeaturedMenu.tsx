@@ -1,5 +1,5 @@
-"use client";
-
+import Link from "next/link";
+import { ArrowRightIcon } from "@heroicons/react/24/solid";
 import { menuCategories } from "@/data/menu";
 import { ProductCard } from "@/components/ui/ProductCard";
 
@@ -9,22 +9,25 @@ const featured = menuCategories.flatMap((category) =>
 
 export function FeaturedMenu() {
   return (
-    <section className="bg-gradient-to-br from-soft-white via-cream to-soft-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 pb-10 text-center">
-          <span className="text-xs uppercase tracking-[0.4em] text-caramel">Guest Favorites</span>
-          <h2 className="font-display text-3xl font-semibold text-cocoa sm:text-4xl">
-            Signature bakes our community can’t stop talking about
-          </h2>
-          <p className="mx-auto max-w-2xl text-sm text-cocoa/70">
-            Add them to your cart for pickup, delivery, or surprise someone special with a box of SweetCrumb joy.
-          </p>
-        </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <section className="bg-sugar">
+      <div className="scallop text-page" />
+      <div className="wrap pb-16 pt-14 sm:pb-24 sm:pt-20">
+        <h2 className="h-section max-w-2xl">The bakes our regulars can’t stop talking about</h2>
+        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map(({ category, item }) => (
             <ProductCard key={item.id} item={item} category={category} />
           ))}
+          <Link
+            href="/menu"
+            className="group flex min-h-[260px] flex-col justify-between rounded-[2rem] bg-awning p-8 text-white transition hover:bg-ink hover:text-page"
+          >
+            <span className="font-display text-4xl leading-tight">See everything on the menu</span>
+            <ArrowRightIcon className="h-10 w-10 transition group-hover:translate-x-2" aria-hidden="true" />
+          </Link>
         </div>
+      </div>
+      <div className="bg-page">
+        <div className="scallop text-sugar" />
       </div>
     </section>
   );

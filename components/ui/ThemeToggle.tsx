@@ -5,37 +5,24 @@ import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return (
-      <button
-        className="rounded-full bg-white/60 p-2 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg"
-        aria-label="Toggle theme"
-      >
-        <SunIcon className="h-5 w-5 text-caramel" />
-      </button>
-    );
-  }
-
-  const isLight = (resolvedTheme ?? theme) === "light";
+  const isDark = mounted && resolvedTheme === "dark";
+  const Icon = isDark ? SunIcon : MoonIcon;
 
   return (
     <button
-      className="rounded-full bg-white/60 p-2 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg"
-      onClick={() => setTheme(isLight ? "dark" : "light")}
-      aria-label="Toggle theme"
+      type="button"
+      className="grid h-12 w-12 flex-none place-items-center rounded-full transition hover:bg-sugar"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      {isLight ? (
-        <MoonIcon className="h-5 w-5 text-caramel" />
-      ) : (
-        <SunIcon className="h-5 w-5 text-caramel" />
-      )}
+      <Icon className="h-6 w-6" aria-hidden="true" />
     </button>
   );
 }

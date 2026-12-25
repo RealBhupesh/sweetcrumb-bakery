@@ -1,83 +1,23 @@
+import { photo } from "@/lib/images";
+
 export type GalleryImage = {
   id: string;
   src: string;
   alt: string;
-  width: number;
-  height: number;
   category: "cakes" | "pastries" | "bread" | "people" | "ambience";
 };
 
 export const galleryImages: GalleryImage[] = [
-  {
-    id: "g1",
-    src: "https://images.unsplash.com/photo-1571115177098-24ec42ed204c",
-    alt: "Handcrafted chocolate cake with berries",
-    width: 1080,
-    height: 1350,
-    category: "cakes"
-  },
-  {
-    id: "g2",
-    src: "https://images.unsplash.com/photo-1572372642863-791f19d773f1",
-    alt: "Freshly baked croissants",
-    width: 1080,
-    height: 1350,
-    category: "pastries"
-  },
-  {
-    id: "g3",
-    src: "https://images.unsplash.com/photo-1525755662778-989d0524087e",
-    alt: "Bakery counter display with desserts",
-    width: 1080,
-    height: 1350,
-    category: "ambience"
-  },
-  {
-    id: "g4",
-    src: "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e",
-    alt: "Artisan sourdough bread",
-    width: 1080,
-    height: 1350,
-    category: "bread"
-  },
-  {
-    id: "g5",
-    src: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f",
-    alt: "Baker icing a layer cake",
-    width: 1080,
-    height: 1350,
-    category: "people"
-  },
-  {
-    id: "g6",
-    src: "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
-    alt: "Assorted fruit tarts",
-    width: 1080,
-    height: 1350,
-    category: "pastries"
-  },
-  {
-    id: "g7",
-    src: "https://images.unsplash.com/photo-1513104890138-7c749659a591",
-    alt: "Freshly baked baguettes",
-    width: 1080,
-    height: 1350,
-    category: "bread"
-  },
-  {
-    id: "g8",
-    src: "https://images.unsplash.com/photo-1470337458703-46ad1756a187",
-    alt: "Wedding dessert table setup",
-    width: 1080,
-    height: 1350,
-    category: "ambience"
-  },
-  {
-    id: "g9",
-    src: "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17",
-    alt: "Barista pouring latte art",
-    width: 1080,
-    height: 1350,
-    category: "people"
-  }
+  { id: "g1", src: photo("1562440499-64c9a111f713"), alt: "Pink drip cake topped with macarons", category: "cakes" },
+  { id: "g2", src: photo("1530610476181-d83430b64dcd"), alt: "A morning pile of butter croissants", category: "pastries" },
+  { id: "g3", src: photo("1568254183919-78a4f43a2877"), alt: "The pastry case, filled for the day", category: "ambience" },
+  { id: "g4", src: photo("1608198093002-ad4e005484ec"), alt: "Loaves, rolls and baguettes", category: "bread" },
+  { id: "g5", src: photo("1517686469429-8bdb88b9f907"), alt: "Kneading dough by hand", category: "people" },
+  { id: "g6", src: photo("1495147466023-ac5c588e2e94"), alt: "Fruit tartlets with edible flowers", category: "pastries" },
+  { id: "g7", src: photo("1535141192574-5d4897c12636"), alt: "Tiered cake with fresh berries", category: "cakes" },
+  { id: "g8", src: photo("1517433670267-08bbd4be890f"), alt: "Bread shelves behind the counter", category: "ambience" },
+  { id: "g9", src: photo("1541167760496-1628856ab772"), alt: "Pouring latte art", category: "people" },
+  { id: "g10", src: photo("1625036811424-26f4dc5a5dde"), alt: "Wedding dessert table", category: "cakes" },
+  { id: "g11", src: photo("1549931319-a545dcf3bc73"), alt: "Sliced country loaf", category: "bread" },
+  { id: "g12", src: photo("1559620192-032c4bc4674e"), alt: "Blackberry cake with lilac", category: "cakes" }
 ];

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { headingFont, bodyFont } from "@/lib/fonts";
+import { photo } from "@/lib/images";
+import { CookieClip } from "@/components/ui/CookieClip";
 import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "SweetCrumb Bakery",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0",
+        url: photo("1483695028939-5bb13f8648b0", 1200),
         width: 1200,
         height: 630,
         alt: "SweetCrumb Bakery display of cakes and pastries"
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SweetCrumb Bakery",
     description: "Freshly baked happiness, every day.",
-    images: ["https://images.unsplash.com/photo-1483695028939-5bb13f8648b0"],
+    images: [photo("1483695028939-5bb13f8648b0", 1200)],
     creator: "@sweetcrumbbakery"
   }
 };
@@ -53,11 +55,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} suppressHydrationWarning>
-      <body className="bg-soft-white text-cocoa antialiased">
+      <body>
         <Providers>
-          <div className="relative flex min-h-screen flex-col overflow-x-hidden">
+          <a
+            href="#main"
+            className="btn-primary fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"
+          >
+            Skip to content
+          </a>
+          <CookieClip />
+          <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className="flex-1 pt-24 md:pt-28">{children}</main>
+            <main id="main" className="flex-1">{children}</main>
             <Footer />
           </div>
         </Providers>
