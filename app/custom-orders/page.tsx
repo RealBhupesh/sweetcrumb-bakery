@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { bakery } from "@/lib/bakery";
-import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { galleryImages } from "@/data/gallery";
 
@@ -82,17 +81,18 @@ export default function CustomOrdersPage() {
       <PageHero
         title="Custom cakes and dessert tables"
         description="Share your celebration dreams and our cake artists will craft a centerpiece with handcrafted sugar florals, bespoke flavors, and flawless finishes."
-        image={photo("1535141192574-5d4897c12636", 2400)}
-        imageAlt="Tiered white cake covered in fresh berries"
+        cutout="fudge"
+        ink="blue"
+        long
       />
 
       <section className="wrap py-14 sm:py-20">
         <h2 className="h-section">How it works</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
           {steps.map((step) => (
-            <li key={step.title} className="border-t border-brand pt-5">
+            <li key={step.title} className="border-t-4 border-ink pt-5">
               <h3 className="text-3xl">{step.title}</h3>
-              <p className="mt-2 text-lg text-ink/85">{step.description}</p>
+              <p className="mt-2 text-lg">{step.description}</p>
             </li>
           ))}
         </ol>
@@ -102,7 +102,7 @@ export default function CustomOrdersPage() {
         <form onSubmit={handleSubmit} className="grid gap-7 self-start bg-oat p-6 sm:p-10">
           <div>
             <h2 className="text-3xl sm:text-4xl">Tell us about your event</h2>
-            <p className="mt-3 text-ink/85">
+            <p className="mt-3">
               Please get in touch at least two weeks ahead. We respond within 48 hours with a design proposal and quote.
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function CustomOrdersPage() {
               name="designReference"
               type="file"
               accept="image/*,application/pdf"
-              className="field cursor-pointer border-dashed file:mr-4 file:cursor-pointer file: file:border-0 file:bg-brand file:px-4 file:py-1.5 file:font-medium file:text-on-brand"
+              className="field cursor-pointer border-dashed file:mr-4 file:cursor-pointer file:border-0 file:bg-brand file:px-4 file:py-1.5 file:font-medium file:text-on-brand"
             />
           </label>
 
@@ -212,7 +212,7 @@ export default function CustomOrdersPage() {
               {leadTimes.map((item) => (
                 <div key={item.name} className="border-t border-ink/15 py-3.5">
                   <dt>{item.name}</dt>
-                  <dd className="font-display text-2xl leading-tight">{item.time}</dd>
+                  <dd className="text-2xl font-extrabold">{item.time}</dd>
                 </div>
               ))}
             </dl>

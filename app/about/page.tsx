@@ -27,7 +27,7 @@ const milestones = [
   {
     year: "2016",
     title: "Our farmers market beginnings",
-    description: "Amara sold her first 60 loaves at the Willowbrook Saturday market — they sold out in 45 minutes."
+    description: "Amara sold her first 60 loaves at the Willowbrook Saturday market, and they sold out in 45 minutes."
   },
   {
     year: "2019",
@@ -52,14 +52,14 @@ export default function AboutPage() {
       <PageHero
         title="Our story"
         description="SweetCrumb Bakery is a women-led, community-driven space where buttery layers, warm smiles, and sustainable sourcing come together."
-        image={photo("1511018556340-d16986a1c194", 2400)}
-        imageAlt="Dark-tiled coffee bar with chalkboard menus and a pastry counter"
+        cutout="loaf"
+        ink="red"
       />
 
       <section className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <h2 className="h-section">From pop-up tents to a beloved neighborhood bakery</h2>
-          <div className="mt-6 max-w-[62ch] space-y-5 text-lg text-ink/85">
+          <div className="mt-6 max-w-[62ch] space-y-5 text-xl leading-relaxed">
             <p>
               SweetCrumb began as Amara’s weekend passion project. After training in Paris and New York, she returned
               home determined to bake with local ingredients, no shortcuts, and genuine hospitality. Each day, our team
@@ -84,7 +84,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="What we care about" className="bg-moss text-white">
+      <section aria-label="What we care about" className="bg-blue text-white">
         <div className="wrap grid gap-10 pb-14 pt-12 md:grid-cols-3">
           {values.map((value) => (
             <div key={value.title}>
@@ -98,7 +98,7 @@ export default function AboutPage() {
       <section className="wrap py-16 sm:py-24">
         <div className="max-w-2xl">
           <h2 className="h-section">Meet the makers</h2>
-          <p className="mt-3 text-lg text-ink/80">
+          <p className="mt-3 text-lg">
             Our crew is a blend of pastry pros, coffee nerds, and bread whisperers. Together, we keep a workplace that
             smells like vanilla and feels like family.
           </p>
@@ -111,13 +111,13 @@ export default function AboutPage() {
                   src={member.image}
                   alt={member.imageAlt}
                   fill
-                  className="object-cover"
+                  className="object-cover grayscale contrast-125"
                   sizes="(min-width: 768px) 33vw, 340px"
                 />
               </div>
               <h3 className="mt-5 text-3xl">{member.name}</h3>
-              <p className="mt-1 font-medium text-brand">{member.role}</p>
-              <p className="mt-3 text-ink/85">{member.bio}</p>
+              <p className="mt-1 text-xl text-brand">{member.role}</p>
+              <p className="mt-3">{member.bio}</p>
             </article>
           ))}
         </div>
@@ -128,10 +128,10 @@ export default function AboutPage() {
           <h2 className="h-section">How we got here</h2>
           <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((milestone) => (
-              <li key={milestone.year} className="border-t border-brand pt-5">
-                <p className="font-display text-4xl leading-none">{milestone.year}</p>
+              <li key={milestone.year} className="border-t-4 border-ink pt-5">
+                <p className="poster text-[6rem]">{milestone.year}</p>
                 <h3 className="mt-4 text-2xl">{milestone.title}</h3>
-                <p className="mt-2 text-ink/85">{milestone.description}</p>
+                <p className="mt-2">{milestone.description}</p>
               </li>
             ))}
           </ol>
@@ -141,7 +141,7 @@ export default function AboutPage() {
       <section className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 className="h-section">Baking responsibly, from field to oven</h2>
-          <p className="mt-5 text-lg text-ink/85">
+          <p className="mt-5 text-lg">
             We operate on renewable energy, compost all organic waste, and use reusable or recyclable packaging. Our
             coffee program features direct-trade beans roasted in small batches, and we offset delivery emissions
             through local tree-planting partners.
@@ -167,7 +167,7 @@ export default function AboutPage() {
                   {faq.question}
                   <PlusIcon className="h-6 w-6 flex-none transition group-open:rotate-45" aria-hidden="true" />
                 </summary>
-                <p className="pb-6 text-ink/85">{faq.answer}</p>
+                <p className="pb-6">{faq.answer}</p>
               </details>
             ))}
           </div>

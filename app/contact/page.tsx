@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { bakery } from "@/lib/bakery";
-import { photo } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 
 export default function ContactPage() {
@@ -42,14 +41,14 @@ export default function ContactPage() {
       <PageHero
         title="Visit us"
         description="We’re in the heart of Willowbrook with cozy seating, friendly baristas, and the scent of warm bread welcoming you inside."
-        image={photo("1600093463592-8e36ae95ef56", 2400)}
-        imageAlt="Plant-filled café with wooden tables and a long bar"
+        cutout="croissant"
+        ink="yellow"
       />
 
       <section className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <h2 className="h-section">Find us</h2>
-          <address className="mt-4 text-lg not-italic text-ink/85">
+          <address className="mt-4 text-lg not-italic">
             {bakery.address}, {bakery.city}
             <br />
             <a className="link inline-block py-1.5" href={bakery.phoneHref}>
@@ -90,7 +89,7 @@ export default function ContactPage() {
         <form onSubmit={handleSubmit} className="grid content-start gap-5 self-start bg-oat p-6 sm:p-10">
           <div>
             <h2 className="text-3xl sm:text-4xl">Send us a message</h2>
-            <p className="mt-3 text-ink/85">
+            <p className="mt-3">
               Catering, allergies, jobs, or just to say hello. We’ll reply within one business day.
             </p>
           </div>

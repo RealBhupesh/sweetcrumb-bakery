@@ -1,25 +1,33 @@
 import { testimonials } from "@/data/testimonials";
+import { Cutout } from "@/components/ui/Cutout";
 
 export function Testimonials() {
   const [lead, ...rest] = testimonials;
 
   return (
-    <section className="bg-moss text-milk">
-      <div className="wrap py-20 sm:py-28">
-        <h2 className="sr-only">What our neighbors say</h2>
-        <figure className="max-w-[960px]">
-          <blockquote className="font-display text-[1.9rem] leading-[1.25] sm:text-5xl sm:leading-[1.18]">
+    <section className="relative overflow-hidden bg-blue text-white">
+      <h2 className="sr-only">What our neighbors say</h2>
+      <div className="wrap grid items-end gap-10 pt-14 sm:pt-20 lg:grid-cols-[1.25fr_1fr]">
+        <figure className="relative z-10 lg:pb-20">
+          <blockquote className="text-[clamp(2.1rem,4.3vw,4.25rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-pink">
             “{lead.message}”
           </blockquote>
-          <figcaption className="mt-6 text-lg text-brass">
+          <figcaption className="mt-5 text-xl">
             {lead.name}, {lead.role.toLowerCase()}
           </figcaption>
         </figure>
-        <div className="mt-14 grid gap-10 border-t border-milk/20 pt-10 md:grid-cols-2 md:gap-16">
+        <Cutout
+          name="fudge"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="mx-auto w-full max-w-[560px] lg:-mr-[6vw] lg:ml-0 lg:mb-[-3vw] lg:w-[42vw] lg:max-w-none"
+        />
+      </div>
+      <div className="bg-coal">
+        <div className="wrap relative z-10 grid gap-8 py-10 md:grid-cols-2 md:gap-16">
           {rest.map((testimonial) => (
             <figure key={testimonial.id}>
-              <blockquote className="text-lg text-milk/90">“{testimonial.message}”</blockquote>
-              <figcaption className="mt-3 text-brass">
+              <blockquote className="text-xl leading-normal">“{testimonial.message}”</blockquote>
+              <figcaption className="mt-2 text-pink">
                 {testimonial.name}, {testimonial.role.toLowerCase()}
               </figcaption>
             </figure>

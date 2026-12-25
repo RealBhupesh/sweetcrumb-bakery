@@ -31,8 +31,8 @@ export function Navbar() {
       href={item.href}
       aria-current={pathname === item.href ? "page" : undefined}
       className={clsx(
-        "whitespace-nowrap border-b py-1.5 transition-colors hover:border-ink",
-        pathname === item.href ? "border-ink" : "border-transparent"
+        "whitespace-nowrap text-[17px] font-semibold transition-colors hover:text-brand",
+        pathname === item.href && "text-brand"
       )}
     >
       {item.name}
@@ -40,17 +40,14 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-page">
-      <div className="wrap flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {navigation.slice(0, 3).map(renderLink)}
-        </nav>
+    <header className="sticky top-0 z-40 bg-page">
+      <div className="wrap flex h-[64px] items-center justify-between gap-4">
         <Link href="/" aria-label="SweetCrumb Bakery home">
           <Logo />
         </Link>
         <div className="flex items-center justify-end gap-1 sm:gap-2">
-          <nav aria-label="More" className="mr-4 hidden items-center gap-7 lg:flex">
-            {navigation.slice(3).map(renderLink)}
+          <nav aria-label="Main" className="mr-4 hidden items-center gap-7 lg:flex">
+            {navigation.map(renderLink)}
           </nav>
           <div className="hidden sm:block">
             <ThemeToggle />
@@ -64,7 +61,7 @@ export function Navbar() {
             <ShoppingBagIcon className="h-6 w-6" aria-hidden="true" />
             <span className="hidden xl:inline">Cart</span>
             {count > 0 && (
-              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-brass px-1.5 text-sm text-espresso">
+              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-pink px-1.5 font-body text-base leading-none text-coal">
                 {count}
               </span>
             )}
@@ -92,7 +89,7 @@ export function Navbar() {
             leaveTo="opacity-0"
           >
             <Dialog.Panel className="fixed inset-0 flex flex-col overflow-y-auto bg-page text-ink">
-              <div className="wrap flex h-[76px] flex-none items-center justify-between">
+              <div className="wrap flex h-[64px] flex-none items-center justify-between">
                 <Logo />
                 <button
                   type="button"
@@ -111,7 +108,7 @@ export function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={clsx(
-                      "py-2 font-display text-[2.25rem] leading-tight hover:text-brand",
+                      "py-1.5 text-[2.4rem] font-extrabold leading-tight tracking-[-0.02em] hover:text-brand",
                       pathname === item.href && "text-brand"
                     )}
                   >
@@ -120,7 +117,7 @@ export function Navbar() {
                 ))}
               </nav>
               <div className="wrap flex items-center justify-between pb-8">
-                <span className="font-medium">Change theme</span>
+                <span>Change theme</span>
                 <ThemeToggle />
               </div>
             </Dialog.Panel>

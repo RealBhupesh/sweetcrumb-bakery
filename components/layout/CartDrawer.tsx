@@ -98,7 +98,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-espresso/60" />
+          <div className="fixed inset-0 bg-coal/60" />
         </Transition.Child>
 
         <div className="fixed inset-y-0 right-0 flex w-full max-w-md">
@@ -127,7 +127,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               {items.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 pb-16 text-center" role="status">
                   <h3 className="text-3xl">{placedOrder ? "We’ve got your order" : "Nothing in here yet"}</h3>
-                  <p className="text-ink/80">
+                  <p className="text-ink">
                     {placedOrder
                       ? "Our team will be in touch shortly to confirm the details and payment."
                       : "Choose something from the menu and it will appear here."}
@@ -177,7 +177,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               </div>
                               <button
                                 type="button"
-                                className="link min-h-[44px] text-[15px]"
+                                className="link min-h-[44px] text-base"
                                 aria-label={`Remove ${item.name}`}
                                 onClick={() => removeItem(item.id)}
                               >
@@ -190,7 +190,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     </ul>
                     <button
                       type="button"
-                      className="link mt-3 min-h-[44px] text-[15px]"
+                      className="link mt-3 min-h-[44px] text-base"
                       onClick={() => {
                         clearCart();
                         setMessage(null);
@@ -275,7 +275,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
                   <div className="flex-none border-t border-ink/10 px-6 py-5">
                     {(errors.length > 0 || message) && (
-                      <div className="note-error mb-4 text-[15px]" role="alert">
+                      <div className="note-error mb-4 text-base" role="alert">
                         {message ?? (
                           <ul>
                             {errors.map((error) => (
@@ -285,11 +285,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                         )}
                       </div>
                     )}
-                    <p className="flex justify-between text-[15px] text-ink/80">
+                    <p className="flex justify-between text-base">
                       <span>Subtotal ${subtotal.toFixed(2)}</span>
                       <span>Estimated tax ${tax.toFixed(2)}</span>
                     </p>
-                    <p className="mb-4 mt-1 flex justify-between font-display text-2xl">
+                    <p className="mb-4 mt-1 flex justify-between text-2xl font-extrabold">
                       <span>Total</span>
                       <span>${total.toFixed(2)}</span>
                     </p>

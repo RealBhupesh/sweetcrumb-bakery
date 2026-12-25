@@ -1,54 +1,54 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Cutout } from "@/components/ui/Cutout";
 import { bakery } from "@/lib/bakery";
-import { photo } from "@/lib/images";
+
+const stories = [
+  { href: "/custom-orders", title: "Let them have cake", text: "Tiers, sugar flowers and whole dessert tables" },
+  { href: "/about", title: "60 loaves, 45 minutes", text: "The market stall that sold out and became a bakery" },
+  { href: "/contact", title: "Open from seven", text: `${bakery.address}, Willowbrook` }
+];
 
 export function Hero() {
   return (
-    <section className="bg-espresso text-milk">
-      <div className="relative flex min-h-[min(82svh,820px)] items-end overflow-hidden lg:items-center">
-        <div className="absolute inset-x-0 top-0 h-[25rem] overflow-hidden sm:h-[32rem] lg:h-full">
-          <Image
-            src={photo("1555507036-ab1f4038808a", 2400)}
-            alt="Icing sugar falling over fresh croissants"
-            fill
-            priority
-            className="settle object-cover object-[58%_50%]"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/10 to-espresso/10 lg:bg-gradient-to-r lg:from-espresso/95 lg:via-espresso/60 lg:to-transparent" />
-        </div>
-        <div className="wrap rise relative pb-12 pt-[21rem] sm:pt-[28rem] lg:py-20">
-          <h1 className="max-w-[13ch] text-[2.9rem] leading-[1.05] sm:text-7xl lg:text-[5.5rem]">
-            Baked before sunrise, served all day
-          </h1>
-          <p className="mt-6 max-w-[44ch] text-lg text-milk/85 sm:text-xl">
-            Handmade pastries, naturally leavened bread and carefully made coffee, in the heart of Willowbrook.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/menu" className="btn-brass">
-              View the menu
-            </Link>
-            <Link href="/contact" className="btn-ghost">
-              Plan a visit
-            </Link>
-          </div>
+    <section className="relative overflow-hidden bg-red text-white">
+      <h1
+        aria-label="SweetCrumb"
+        className="poster pt-[0.08em] text-center text-[49vw] text-pink lg:whitespace-nowrap lg:text-[25.6vw]"
+      >
+        <span className="block lg:inline">Sweet</span>
+        <span className="block lg:inline">Crumb</span>
+      </h1>
+
+      <Cutout
+        name="croissant"
+        priority
+        sizes="(min-width: 1024px) 60vw, 125vw"
+        className="settle relative z-10 -ml-[12vw] -mt-[9vw] w-[120vw] max-w-none lg:absolute lg:-right-[4vw] lg:top-[18.5vw] lg:m-0 lg:w-[57vw]"
+      />
+
+      <div className="wrap relative z-20 pb-10 pt-8 lg:flex lg:min-h-[19vw] lg:flex-col lg:justify-center lg:pb-12 lg:pt-6">
+        <p className="rise text-[clamp(2.4rem,10vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.025em] lg:text-[4.1vw]">
+          72 hours to make.
+          <br />
+          Five bites to eat.
+        </p>
+        <div>
+          <Link href="/menu" className="btn-pink mt-7 w-full !px-9 !text-xl sm:w-auto">
+            See the menu
+          </Link>
         </div>
       </div>
-      <dl className="wrap grid gap-5 border-t border-milk/15 py-7 sm:grid-cols-3 sm:gap-8">
-        <div>
-          <dt className="text-milk/70">Find us</dt>
-          <dd className="mt-0.5 text-lg">{bakery.address}, Willowbrook</dd>
-        </div>
-        <div>
-          <dt className="text-milk/70">Open daily</dt>
-          <dd className="mt-0.5 text-lg">From 7 AM weekdays, 8 AM weekends</dd>
-        </div>
-        <div>
-          <dt className="text-milk/70">In the oven today</dt>
-          <dd className="mt-0.5 text-lg">Brown butter cardamom buns</dd>
-        </div>
-      </dl>
+
+      <ul className="wrap relative z-20 grid gap-x-10 pb-10 sm:grid-cols-3">
+        {stories.map((story) => (
+          <li key={story.href}>
+            <Link href={story.href} className="group block border-t-2 border-white py-4">
+              <span className="block text-2xl font-extrabold leading-tight group-hover:underline">{story.title}</span>
+              <span className="mt-1 block">{story.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
