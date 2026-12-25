@@ -4,7 +4,7 @@ A modern, conversion-focused website for **SweetCrumb Bakery**, showcasing handc
 
 ## ✨ Features
 
-- **Bakery-box design** with a striped awning, icing scallops, chunky sign lettering, and full light and dark themes.
+- **Premium café design** with full-width photography, a typeset menu, an espresso, bottle green and brass palette, and full light and dark themes.
 - **Responsive layout** optimized for mobile, tablet, and desktop experiences.
 - **E-commerce ready** with cart management, customer details capture, and Stripe Checkout integration (optional via environment configuration).
 - **Dynamic menu browsing** with category filters, search, and tag refinement.

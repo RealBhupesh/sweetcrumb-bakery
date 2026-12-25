@@ -25,50 +25,53 @@ export function Navbar() {
   const { count, isOpen, setIsOpen } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const renderLink = (item: (typeof navigation)[number]) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      aria-current={pathname === item.href ? "page" : undefined}
+      className={clsx(
+        "whitespace-nowrap border-b py-1.5 transition-colors hover:border-ink",
+        pathname === item.href ? "border-ink" : "border-transparent"
+      )}
+    >
+      {item.name}
+    </Link>
+  );
+
   return (
-    <header className="sticky top-0 z-40 bg-page">
-      <div className="wrap flex h-[76px] items-center justify-between gap-4">
-        <Link href="/" aria-label="SweetCrumb Bakery home" className="rounded-xl">
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-page">
+      <div className="wrap flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {navigation.slice(0, 3).map(renderLink)}
+        </nav>
+        <Link href="/" aria-label="SweetCrumb Bakery home">
           <Logo />
         </Link>
-
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={clsx(
-                "rounded-full px-4 py-2.5 font-bold transition hover:bg-sugar",
-                pathname === item.href && "bg-sugar"
-              )}
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <nav aria-label="More" className="mr-4 hidden items-center gap-7 lg:flex">
+            {navigation.slice(3).map(renderLink)}
+          </nav>
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
           <button
             type="button"
-            className="btn-primary !px-5"
+            className="btn !min-h-[44px] !px-3 hover:bg-oat"
             onClick={() => setIsOpen(true)}
             aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
           >
             <ShoppingBagIcon className="h-6 w-6" aria-hidden="true" />
-            <span className="hidden sm:inline">Cart</span>
+            <span className="hidden xl:inline">Cart</span>
             {count > 0 && (
-              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-butter px-1.5 text-sm text-jam">
+              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-brass px-1.5 text-sm text-espresso">
                 {count}
               </span>
             )}
           </button>
           <button
             type="button"
-            className="grid h-12 w-12 place-items-center rounded-full transition hover:bg-sugar lg:hidden"
+            className="grid h-12 w-12 place-items-center transition hover:bg-oat lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
@@ -88,12 +91,12 @@ export function Navbar() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Panel className="fixed inset-0 flex flex-col overflow-y-auto bg-sugar text-ink">
+            <Dialog.Panel className="fixed inset-0 flex flex-col overflow-y-auto bg-page text-ink">
               <div className="wrap flex h-[76px] flex-none items-center justify-between">
                 <Logo />
                 <button
                   type="button"
-                  className="grid h-12 w-12 place-items-center rounded-full hover:bg-page"
+                  className="grid h-12 w-12 place-items-center hover:bg-page"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close menu"
                 >
@@ -108,8 +111,8 @@ export function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={clsx(
-                      "py-2 font-display text-[2.25rem] leading-tight hover:text-cherry",
-                      pathname === item.href && "text-cherry"
+                      "py-2 font-display text-[2.25rem] leading-tight hover:text-brand",
+                      pathname === item.href && "text-brand"
                     )}
                   >
                     {item.name}
@@ -117,7 +120,7 @@ export function Navbar() {
                 ))}
               </nav>
               <div className="wrap flex items-center justify-between pb-8">
-                <span className="font-bold">Change theme</span>
+                <span className="font-medium">Change theme</span>
                 <ThemeToggle />
               </div>
             </Dialog.Panel>

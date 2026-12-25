@@ -82,15 +82,15 @@ export default function CustomOrdersPage() {
       <PageHero
         title="Custom cakes and dessert tables"
         description="Share your celebration dreams and our cake artists will craft a centerpiece with handcrafted sugar florals, bespoke flavors, and flawless finishes."
-        image={photo("1535141192574-5d4897c12636", 1000)}
-        imageAlt="Three-tier white cake covered in fresh berries"
+        image={photo("1535141192574-5d4897c12636", 2400)}
+        imageAlt="Tiered white cake covered in fresh berries"
       />
 
       <section className="wrap py-14 sm:py-20">
         <h2 className="h-section">How it works</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
           {steps.map((step) => (
-            <li key={step.title} className="border-t-4 border-cherry pt-5">
+            <li key={step.title} className="border-t border-brand pt-5">
               <h3 className="text-3xl">{step.title}</h3>
               <p className="mt-2 text-lg text-ink/85">{step.description}</p>
             </li>
@@ -99,7 +99,7 @@ export default function CustomOrdersPage() {
       </section>
 
       <section className="wrap grid gap-12 pb-20 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-        <form onSubmit={handleSubmit} className="grid gap-7 self-start rounded-[2rem] bg-sugar p-6 sm:p-10">
+        <form onSubmit={handleSubmit} className="grid gap-7 self-start bg-oat p-6 sm:p-10">
           <div>
             <h2 className="text-3xl sm:text-4xl">Tell us about your event</h2>
             <p className="mt-3 text-ink/85">
@@ -144,7 +144,7 @@ export default function CustomOrdersPage() {
               {flavors.map((flavor) => (
                 <label
                   key={flavor}
-                  className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-2xl border-2 border-transparent bg-page px-4 py-2.5 transition has-[:checked]:border-cherry"
+                  className="flex min-h-[48px] cursor-pointer items-center gap-3 border border-transparent bg-page px-4 py-2.5 transition has-[:checked]:border-brand"
                 >
                   <input type="checkbox" name="flavorPreferences" value={flavor} className="check" />
                   {flavor}
@@ -169,7 +169,7 @@ export default function CustomOrdersPage() {
               name="designReference"
               type="file"
               accept="image/*,application/pdf"
-              className="field cursor-pointer border-dashed file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-cherry file:px-4 file:py-1.5 file:font-bold file:text-on-cherry"
+              className="field cursor-pointer border-dashed file:mr-4 file:cursor-pointer file: file:border-0 file:bg-brand file:px-4 file:py-1.5 file:font-medium file:text-on-brand"
             />
           </label>
 
@@ -206,17 +206,17 @@ export default function CustomOrdersPage() {
         </form>
 
         <aside className="space-y-10">
-          <div className="rounded-[2rem] bg-custard p-7 sm:p-8">
+          <div className="bg-linen p-7 sm:p-8">
             <h2 className="text-3xl">Lead times</h2>
             <dl className="mt-4">
               {leadTimes.map((item) => (
-                <div key={item.name} className="border-t-2 border-ink/15 py-3.5">
+                <div key={item.name} className="border-t border-ink/15 py-3.5">
                   <dt>{item.name}</dt>
                   <dd className="font-display text-2xl leading-tight">{item.time}</dd>
                 </div>
               ))}
             </dl>
-            <p className="border-t-2 border-ink/15 pt-4">
+            <p className="border-t border-ink/15 pt-4">
               Need it sooner? We hold a few rush slots each week. Call{" "}
               <a href={bakery.phoneHref} className="link">
                 {bakery.phone}
@@ -231,7 +231,7 @@ export default function CustomOrdersPage() {
               {recentDesigns.map((image, index) => (
                 <div
                   key={image.id}
-                  className={`relative overflow-hidden rounded-3xl bg-sugar ${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[3/4]"}`}
+                  className={`relative overflow-hidden bg-oat ${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[3/4]"}`}
                 >
                   <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="(min-width: 1024px) 420px, 100vw" />
                 </div>

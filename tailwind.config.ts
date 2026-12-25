@@ -12,19 +12,19 @@ const config: Config = {
       colors: {
         page: token("page"),
         card: token("card"),
-        sugar: token("sugar"),
-        custard: token("custard"),
+        oat: token("oat"),
+        linen: token("linen"),
         ink: token("ink"),
-        cherry: token("cherry"),
-        "on-cherry": token("on-cherry"),
+        brand: token("brand"),
+        "on-brand": token("on-brand"),
         // Fixed in both themes
-        awning: "#B80E3A",
-        butter: "#FFD95A",
-        jam: "#3B0D1E",
-        icing: "#FFF3F5"
+        moss: "#26382D",
+        brass: "#CDAA74",
+        espresso: "#1B1310",
+        milk: "#FAF8F4"
       },
       fontFamily: {
-        display: ["var(--font-heading)", "Cooper Black", "Georgia", "serif"],
+        display: ["var(--font-heading)", "Optima", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"]
       }
     }

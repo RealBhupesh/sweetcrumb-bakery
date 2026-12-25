@@ -51,18 +51,18 @@ export default function MenuPage() {
   return (
     <>
       <PageHero
-        title="Everything we’re baking"
+        title="The menu"
         description="From buttery croissants to celebration cakes, each bake is made from scratch with thoughtfully sourced ingredients."
-        image={photo("1495147466023-ac5c588e2e94", 1000)}
-        imageAlt="Rows of fruit tartlets topped with berries and edible flowers"
+        image={photo("1534432182912-63863115e106", 2400)}
+        imageAlt="Counter piled with cakes, buns and pastries"
       />
 
       <div className="sticky top-[76px] z-30 bg-page pt-6">
-        <div className="wrap flex flex-col gap-3 border-b-2 border-ink/10 pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="wrap flex flex-col gap-3 border-b border-ink/10 pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter by category"
-            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-1"
+            className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-1"
           >
             {categories.map((category) => (
               <button
@@ -83,13 +83,13 @@ export default function MenuPage() {
               placeholder="Search the menu"
               value={filters.search}
               onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
-              className="field !rounded-full !px-5"
+              className="field !px-5"
             />
             <select
               aria-label="Filter by tag"
               value={filters.tag ?? ""}
               onChange={(event) => setFilters((prev) => ({ ...prev, tag: event.target.value || null }))}
-              className="field max-w-[10rem] !rounded-full !pl-5 !pr-10"
+              className="field max-w-[10rem] !pl-5 !pr-10"
             >
               <option value="">All tags</option>
               {availableTags.map((tag) => (
@@ -122,7 +122,7 @@ export default function MenuPage() {
         })}
 
         {items.length === 0 && (
-          <div className="rounded-[2rem] bg-sugar px-6 py-16 text-center">
+          <div className="bg-oat px-6 py-16 text-center">
             <h2 className="text-3xl">No bakes match that</h2>
             <p className="mt-3 text-ink/85">Try a different word, or go back to the full menu.</p>
             <button

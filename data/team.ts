@@ -31,7 +31,7 @@ export const teamMembers: TeamMember[] = [
     name: "Priya Kapoor",
     role: "Custom Cake Designer",
     bio: "Priya paints buttercream botanicals and handcrafts sugar florals inspired by your celebrations.",
-    image: photo("1559620192-032c4bc4674e", 900),
-    imageAlt: "White cake with blackberries and lilac"
+    image: photo("1535141192574-5d4897c12636", 900),
+    imageAlt: "Tiered white cake finished with fresh berries"
   }
 ];

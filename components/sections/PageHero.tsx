@@ -9,29 +9,14 @@ type PageHeroProps = {
 
 export function PageHero({ title, description, image, imageAlt }: PageHeroProps) {
   return (
-    <>
-      <section className="overflow-hidden bg-sugar">
-        <div className="awning" />
-        <div className="wrap grid items-center gap-8 pb-10 pt-8 md:grid-cols-[1.35fr_1fr] md:gap-14 md:pb-12">
-          <div className="rise">
-            <h1 className="text-[2.5rem] sm:text-6xl">{title}</h1>
-            <p className="mt-5 max-w-[56ch] text-lg text-ink/85">{description}</p>
-          </div>
-          <div className="pop relative mx-auto aspect-square w-full max-w-[250px] md:max-w-[370px]">
-            <div className="cookie absolute inset-0 bg-white">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                priority
-                className="object-cover"
-                sizes="(min-width: 768px) 370px, 250px"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="scallop text-sugar" />
-    </>
+    <section>
+      <div className="wrap rise grid items-end gap-6 pb-10 pt-12 sm:pb-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+        <h1 className="text-[2.6rem] sm:text-6xl lg:text-7xl">{title}</h1>
+        <p className="max-w-[52ch] text-lg text-ink/80 lg:pb-2">{description}</p>
+      </div>
+      <div className="relative h-[34vh] min-h-[260px] overflow-hidden bg-espresso sm:h-[46vh]">
+        <Image src={image} alt={imageAlt} fill priority className="settle object-cover" sizes="100vw" />
+      </div>
+    </section>
   );
 }

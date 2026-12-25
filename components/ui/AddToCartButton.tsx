@@ -8,9 +8,10 @@ import { useCart, type CartItem } from "@/components/context/CartContext";
 type AddToCartButtonProps = {
   item: Omit<CartItem, "quantity">;
   className?: string;
+  variant?: "solid" | "text";
 };
 
-export function AddToCartButton({ item, className }: AddToCartButtonProps) {
+export function AddToCartButton({ item, className, variant = "solid" }: AddToCartButtonProps) {
   const { addItem } = useCart();
   const [addedAt, setAddedAt] = useState(0);
 
@@ -25,15 +26,18 @@ export function AddToCartButton({ item, className }: AddToCartButtonProps) {
   return (
     <button
       type="button"
-      className={clsx("btn-primary", className)}
+      className={clsx(
+        variant === "solid" ? "btn-primary" : "link inline-flex min-h-[44px] flex-none items-center gap-1.5",
+        className
+      )}
       aria-label={addedAt ? `${item.name} added to cart` : `Add ${item.name} to cart`}
       onClick={() => {
         addItem(item);
         setAddedAt(Date.now());
       }}
     >
-      <Icon className="h-5 w-5" aria-hidden="true" />
-      <span aria-live="polite">{addedAt ? "Added" : "Add to cart"}</span>
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      <span aria-live="polite">{addedAt ? "Added" : variant === "solid" ? "Add to cart" : "Add"}</span>
     </button>
   );
 }
