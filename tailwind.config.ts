@@ -27,7 +27,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-heading)", "Impact", "Arial Narrow", "sans-serif"],
-        body: ["var(--font-body)", "Georgia", "serif"]
+        body: ["var(--font-body)", "system-ui", "sans-serif"]
       }
     }
   },

@@ -31,7 +31,7 @@ export function Navbar() {
       href={item.href}
       aria-current={pathname === item.href ? "page" : undefined}
       className={clsx(
-        "whitespace-nowrap font-display text-2xl uppercase leading-none transition-colors hover:text-brand",
+        "whitespace-nowrap text-[17px] font-semibold transition-colors hover:text-brand",
         pathname === item.href && "text-brand"
       )}
     >
@@ -108,7 +108,7 @@ export function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={clsx(
-                      "py-1 font-display text-[4.2rem] uppercase leading-[0.9] hover:text-brand",
+                      "py-1.5 text-[2.4rem] font-extrabold leading-tight tracking-[-0.02em] hover:text-brand",
                       pathname === item.href && "text-brand"
                     )}
                   >

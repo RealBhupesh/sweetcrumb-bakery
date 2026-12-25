@@ -33,13 +33,15 @@ export function PageHero({ title, description, cutout, ink, long = false }: Page
       <div className="wrap relative pb-0 pt-6 lg:min-h-[41vw] lg:pb-12">
         <h1
           className={clsx(
-            "rise max-w-full !leading-[0.82]",
+            "poster rise max-w-full !leading-[0.82]",
             long ? "text-[21vw] lg:max-w-[72%] lg:text-[12.4vw]" : "text-[29vw] lg:whitespace-nowrap lg:text-[25vw]"
           )}
         >
           {title}
         </h1>
-        <p className="mt-6 max-w-[30ch] text-2xl leading-snug lg:mt-8 lg:max-w-[34ch]">{description}</p>
+        <p className="mt-6 max-w-[30ch] text-xl leading-normal sm:text-2xl sm:leading-normal lg:mt-8 lg:max-w-[34ch]">
+          {description}
+        </p>
         <Cutout
           name={cutout}
           priority

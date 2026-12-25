@@ -32,7 +32,7 @@ export function AddToCartButton({ item, className, variant = "solid", tone = "th
           ? tone === "coal"
             ? "btn-coal"
             : "btn-primary"
-          : "inline-flex min-h-[44px] flex-none items-center gap-1.5 font-display text-3xl uppercase leading-none hover:text-brand",
+          : "inline-flex min-h-[44px] flex-none items-center gap-1.5 text-lg font-bold underline decoration-2 underline-offset-4 hover:text-brand",
         className
       )}
       aria-label={addedAt ? `${item.name} added to cart` : `Add ${item.name} to cart`}

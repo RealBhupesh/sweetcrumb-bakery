@@ -9,12 +9,14 @@ type ProductCardProps = {
 
 export function ProductCard({ item, category }: ProductCardProps) {
   return (
-    <article className="flex flex-col border-t-[6px] border-ink pt-3">
+    <article className="flex flex-col border-t-4 border-ink pt-3">
       <div className="flex items-start justify-between gap-4">
-        <h3 className="text-[2.9rem] !leading-[0.88]">{item.name}</h3>
-        <p className="poster flex-none text-[2.9rem] !leading-[0.88] text-brand">${item.price.toFixed(2)}</p>
+        <h3 className="text-[1.7rem]">{item.name}</h3>
+        <p className="flex-none text-[1.7rem] font-extrabold leading-[1.08] tabular-nums text-brand">
+          ${item.price.toFixed(2)}
+        </p>
       </div>
-      <p className="mb-4 mt-2 max-w-[44ch] leading-snug">{item.description}</p>
+      <p className="mb-4 mt-2 max-w-[44ch] leading-normal">{item.description}</p>
       <div className="relative mt-auto aspect-[4/3] overflow-hidden bg-oat">
         <Image
           src={item.image}

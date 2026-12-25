@@ -113,7 +113,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           >
             <Dialog.Panel className="flex w-full flex-col bg-page text-ink">
               <div className="flex flex-none items-center justify-between border-b border-ink/15 px-6 py-4">
-                <Dialog.Title className="text-5xl">Your cart</Dialog.Title>
+                <Dialog.Title className="text-3xl">Your cart</Dialog.Title>
                 <button
                   type="button"
                   className="grid h-12 w-12 place-items-center transition hover:bg-page"
@@ -126,8 +126,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
               {items.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 pb-16 text-center" role="status">
-                  <h3 className="text-5xl">{placedOrder ? "We’ve got your order" : "Nothing in here yet"}</h3>
-                  <p className="text-ink/80">
+                  <h3 className="text-3xl">{placedOrder ? "We’ve got your order" : "Nothing in here yet"}</h3>
+                  <p className="text-ink">
                     {placedOrder
                       ? "Our team will be in touch shortly to confirm the details and payment."
                       : "Choose something from the menu and it will appear here."}
@@ -177,7 +177,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               </div>
                               <button
                                 type="button"
-                                className="link min-h-[44px] text-[15px]"
+                                className="link min-h-[44px] text-base"
                                 aria-label={`Remove ${item.name}`}
                                 onClick={() => removeItem(item.id)}
                               >
@@ -190,7 +190,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     </ul>
                     <button
                       type="button"
-                      className="link mt-3 min-h-[44px] text-[15px]"
+                      className="link mt-3 min-h-[44px] text-base"
                       onClick={() => {
                         clearCart();
                         setMessage(null);
@@ -200,7 +200,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                       Clear cart
                     </button>
 
-                    <h3 className="mb-4 mt-6 text-4xl">Your details</h3>
+                    <h3 className="mb-4 mt-6 text-2xl">Your details</h3>
                     <div className="grid gap-4">
                       <label className="label">
                         Name
@@ -275,7 +275,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
                   <div className="flex-none border-t border-ink/10 px-6 py-5">
                     {(errors.length > 0 || message) && (
-                      <div className="note-error mb-4 text-[15px]" role="alert">
+                      <div className="note-error mb-4 text-base" role="alert">
                         {message ?? (
                           <ul>
                             {errors.map((error) => (
@@ -285,11 +285,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                         )}
                       </div>
                     )}
-                    <p className="flex justify-between text-[15px] text-ink/80">
+                    <p className="flex justify-between text-base">
                       <span>Subtotal ${subtotal.toFixed(2)}</span>
                       <span>Estimated tax ${tax.toFixed(2)}</span>
                     </p>
-                    <p className="mb-4 mt-1 flex justify-between font-display text-2xl">
+                    <p className="mb-4 mt-1 flex justify-between text-2xl font-extrabold">
                       <span>Total</span>
                       <span>${total.toFixed(2)}</span>
                     </p>

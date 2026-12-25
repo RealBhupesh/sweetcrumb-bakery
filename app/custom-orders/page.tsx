@@ -90,9 +90,9 @@ export default function CustomOrdersPage() {
         <h2 className="h-section">How it works</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
           {steps.map((step) => (
-            <li key={step.title} className="border-t-[6px] border-ink pt-5">
-              <h3 className="text-5xl">{step.title}</h3>
-              <p className="mt-2 text-lg text-ink/85">{step.description}</p>
+            <li key={step.title} className="border-t-4 border-ink pt-5">
+              <h3 className="text-3xl">{step.title}</h3>
+              <p className="mt-2 text-lg">{step.description}</p>
             </li>
           ))}
         </ol>
@@ -101,8 +101,8 @@ export default function CustomOrdersPage() {
       <section className="wrap grid gap-12 pb-20 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
         <form onSubmit={handleSubmit} className="grid gap-7 self-start bg-oat p-6 sm:p-10">
           <div>
-            <h2 className="text-5xl sm:text-6xl">Tell us about your event</h2>
-            <p className="mt-3 text-ink/85">
+            <h2 className="text-3xl sm:text-4xl">Tell us about your event</h2>
+            <p className="mt-3">
               Please get in touch at least two weeks ahead. We respond within 48 hours with a design proposal and quote.
             </p>
           </div>
@@ -207,12 +207,12 @@ export default function CustomOrdersPage() {
 
         <aside className="space-y-10">
           <div className="bg-linen p-7 sm:p-8">
-            <h2 className="text-5xl">Lead times</h2>
+            <h2 className="text-3xl">Lead times</h2>
             <dl className="mt-4">
               {leadTimes.map((item) => (
                 <div key={item.name} className="border-t border-ink/15 py-3.5">
                   <dt>{item.name}</dt>
-                  <dd className="font-display text-4xl uppercase leading-none">{item.time}</dd>
+                  <dd className="text-2xl font-extrabold">{item.time}</dd>
                 </div>
               ))}
             </dl>
@@ -226,7 +226,7 @@ export default function CustomOrdersPage() {
           </div>
 
           <div>
-            <h2 className="text-5xl">Recent designs</h2>
+            <h2 className="text-3xl">Recent designs</h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {recentDesigns.map((image, index) => (
                 <div

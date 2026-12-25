@@ -37,12 +37,12 @@ export default function BlogPage() {
               <p className="text-xl text-brand">
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>, by {post.author}
               </p>
-              <h2 className="mt-3 text-[clamp(3.6rem,7.4vw,7.4rem)] !leading-[0.84]">{post.title}</h2>
-              <p className="mt-5 text-2xl leading-snug">{post.excerpt}</p>
-              <p className="drop-cap mt-5 max-w-[62ch]">{post.content}</p>
+              <h2 className="mt-3 text-[clamp(2.25rem,4.2vw,4rem)] !leading-[1.04]">{post.title}</h2>
+              <p className="mt-5 text-xl leading-normal sm:text-2xl sm:leading-normal">{post.excerpt}</p>
+              <p className="mt-5 max-w-[62ch]">{post.content}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((tag) => (
-                  <li key={tag} className="bg-oat px-4 py-1 text-[15px] font-medium first-letter:uppercase">
+                  <li key={tag} className="bg-oat px-4 py-1 text-base font-medium first-letter:uppercase">
                     {tag}
                   </li>
                 ))}

@@ -14,17 +14,17 @@ export function StoryPeek() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-coal/75 to-transparent to-50%" />
-        <h2 className="wrap absolute inset-x-0 bottom-0 pb-[0.06em] text-[23vw] !leading-[0.8] text-white lg:text-[17vw]">
+        <h2 className="poster wrap absolute inset-x-0 bottom-0 pb-[0.06em] text-[23vw] !leading-[0.8] text-white lg:text-[17vw]">
           Slow dough
         </h2>
       </div>
       <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <p className="poster text-5xl !leading-[0.92] text-brand lg:text-6xl">
+        <p className="text-3xl font-extrabold leading-[1.12] tracking-[-0.02em] text-brand lg:text-[2.6rem]">
           Amara Collins came home to bake bread the long way round.
         </p>
         <div>
           <div className="gap-12 text-xl leading-relaxed md:columns-2">
-            <p className="drop-cap">
+            <p>
               Founder Amara Collins opened SweetCrumb to bring artisanal pastries back to her hometown. The croissants
               are laminated over 72 hours with cultured butter. The sourdough rises on a wild starter and grain we mill
               in house.

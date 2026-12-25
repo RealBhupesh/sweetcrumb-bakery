@@ -46,8 +46,8 @@ export function Footer() {
     <footer className="bg-coal text-white">
       <div className="wrap grid gap-12 pb-10 pt-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="md:col-span-2 lg:col-span-1">
-          <h2 className="text-5xl sm:text-6xl">News from the kitchen</h2>
-          <p className="mt-3 max-w-[46ch] text-white/85">
+          <h2 className="text-3xl sm:text-4xl">News from the kitchen</h2>
+          <p className="mt-3 max-w-[46ch] text-white">
             Get seasonal specials, baking tips, and early access to limited-edition treats.
           </p>
           <form onSubmit={handleSubmit} className="mt-6 flex max-w-lg flex-col gap-3 sm:flex-row">
@@ -78,13 +78,13 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-4xl">Visit</h3>
-          <p className="mt-3 text-white/85">
+          <h3 className="text-2xl">Visit</h3>
+          <p className="mt-3 text-white">
             {bakery.address}
             <br />
             {bakery.city}
           </p>
-          <dl className="mt-4 space-y-1.5 text-white/85">
+          <dl className="mt-4 space-y-1.5 text-white">
             {bakery.hours.map((slot) => (
               <div key={slot.days}>
                 <dt className="font-medium text-white">{slot.days}</dt>
@@ -95,8 +95,8 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-4xl">Say hello</h3>
-          <ul className="mt-2 text-white/85">
+          <h3 className="text-2xl">Say hello</h3>
+          <ul className="mt-2 text-white">
             <li>
               <a href={bakery.phoneHref} className="inline-block py-1.5 hover:text-pink">
                 {bakery.phone}
@@ -117,7 +117,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="wrap flex flex-col justify-between gap-3 border-t border-white/20 py-6 text-[15px] text-white/80 sm:flex-row">
+      <div className="wrap flex flex-col justify-between gap-3 border-t border-white/20 py-6 text-base text-white sm:flex-row">
         <p>© {new Date().getFullYear()} SweetCrumb Bakery</p>
         <div className="flex gap-6">
           <Link href="/privacy" className="hover:text-pink">

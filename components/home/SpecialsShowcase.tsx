@@ -7,9 +7,9 @@ const [tart, latte] = todaysSpecials;
 function Details({ special }: { special: (typeof todaysSpecials)[number] }) {
   return (
     <>
-      <p className="max-w-[30ch] text-xl leading-snug">{special.description}</p>
+      <p className="max-w-[30ch] text-xl leading-normal">{special.description}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="poster text-6xl">${special.price.toFixed(2)}</p>
+        <p className="text-4xl font-extrabold">${special.price.toFixed(2)}</p>
         <AddToCartButton
           tone="coal"
           item={{
@@ -34,7 +34,7 @@ export function SpecialsShowcase() {
       </h2>
 
       <article className="relative flex flex-col overflow-hidden bg-yellow sm:min-h-[720px] p-5 sm:p-8 lg:min-h-[56vw]">
-        <h3 className="text-[clamp(5rem,20vw,9rem)] !leading-[0.82] lg:text-[10.4vw]">{tart.title}</h3>
+        <h3 className="max-w-[11ch] text-[clamp(3rem,13vw,5.5rem)] !leading-[0.98] lg:text-[5.6vw]">{tart.title}</h3>
         <Cutout
           name="tart"
           sizes="(min-width: 1024px) 34vw, 75vw"
@@ -49,12 +49,10 @@ export function SpecialsShowcase() {
         <Cutout
           name="latte"
           sizes="(min-width: 1024px) 34vw, 75vw"
-          className="mx-auto -mt-5 w-[74%] sm:-mt-8 sm:w-[60%] lg:w-[64%]"
+          className="mx-auto -mt-5 w-[74%] sm:-mt-8 sm:w-[60%] lg:w-[62%]"
         />
         <div className="relative mt-auto">
-          <h3 className="mb-5 mt-4 sm:-mt-[0.35em] text-[clamp(5rem,20vw,9rem)] !leading-[0.82] lg:text-[10.4vw]">
-            {latte.title}
-          </h3>
+          <h3 className="mb-4 mt-6 text-[clamp(3rem,13vw,5.5rem)] !leading-[0.98] lg:text-[5.6vw]">{latte.title}</h3>
           <Details special={latte} />
         </div>
       </article>

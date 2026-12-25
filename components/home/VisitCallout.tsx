@@ -5,15 +5,15 @@ export function VisitCallout() {
   return (
     <section className="relative overflow-hidden bg-green text-white">
       <div className="wrap pb-14 pt-10 sm:pb-20">
-        <h2 className="whitespace-nowrap text-[23.5vw] !leading-[0.86] text-yellow">Come hungry</h2>
+        <h2 className="poster whitespace-nowrap text-[23.5vw] !leading-[0.86] text-yellow">Come hungry</h2>
         <div className="relative z-10 mt-6 max-w-[560px] lg:mt-10">
-          <p className="text-2xl leading-snug">
+          <p className="text-xl leading-normal sm:text-2xl sm:leading-normal">
             Find us at {bakery.address} in Willowbrook. Order ahead for a quick pickup, or stay for a latte and a slow
             morning with friends.
           </p>
-          <dl className="poster mt-7 text-[2.1rem] !leading-none sm:text-5xl">
+          <dl className="mt-7 text-xl font-bold sm:text-2xl">
             {bakery.hours.map((slot) => (
-              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-t-4 border-white py-3">
+              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-t-2 border-white py-3">
                 <dt>{slot.days}</dt>
                 <dd>{slot.time.replaceAll(":00", "")}</dd>
               </div>

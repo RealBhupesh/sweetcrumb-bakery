@@ -90,7 +90,7 @@ export default function GalleryPage() {
                 <Image src={selectedImage.src} alt={selectedImage.alt} fill className="object-cover" sizes="768px" />
               </div>
               <div className="flex items-center justify-between gap-4 p-5 sm:px-7">
-                <Dialog.Title className="text-3xl sm:text-4xl">{selectedImage.alt}</Dialog.Title>
+                <Dialog.Title className="text-3xl sm:text-2xl">{selectedImage.alt}</Dialog.Title>
                 <button type="button" className="btn-primary flex-none" onClick={() => setSelectedImage(null)}>
                   Close
                 </button>

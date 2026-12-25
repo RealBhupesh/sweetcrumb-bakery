@@ -15,7 +15,7 @@ export function SocialFeed() {
     <section className="pt-16 sm:pt-24">
       <div className="wrap flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <h2 className="h-section !normal-case">@sweetcrumbbakery</h2>
+          <h2 className="text-[min(9vw,2.25rem)] sm:text-[clamp(2.25rem,4.4vw,4.25rem)]">@sweetcrumbbakery</h2>
           <p className="mt-3 text-xl">
             Early mornings, latte art and what’s cooling on the racks. Share yours with #SweetCrumbJoy.
           </p>

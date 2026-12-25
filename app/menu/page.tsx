@@ -79,7 +79,7 @@ export default function MenuPage() {
             <input
               type="search"
               aria-label="Search the menu"
-              placeholder="Search the menu"
+              placeholder="Search"
               value={filters.search}
               onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
               className="field !px-5"
@@ -107,10 +107,10 @@ export default function MenuPage() {
           if (filteredItems.length === 0) return null;
           return (
             <section key={category.id} aria-labelledby={`menu-${category.id}`}>
-              <h2 id={`menu-${category.id}`} className="text-[clamp(5rem,15vw,15rem)] !leading-[0.82] text-brand">
+              <h2 id={`menu-${category.id}`} className="poster text-[clamp(5rem,13vw,12rem)] !leading-[0.82] text-brand">
                 {category.name}
               </h2>
-              <p className="mt-2 max-w-[60ch] text-lg text-ink/80">{category.description}</p>
+              <p className="mt-2 max-w-[60ch] text-lg">{category.description}</p>
               <div className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredItems.map((item) => (
                   <ProductCard key={item.id} item={item} category={category.name} />
@@ -122,8 +122,8 @@ export default function MenuPage() {
 
         {items.length === 0 && (
           <div className="bg-oat px-6 py-16 text-center">
-            <h2 className="text-5xl">No bakes match that</h2>
-            <p className="mt-3 text-ink/85">Try a different word, or go back to the full menu.</p>
+            <h2 className="text-3xl">No bakes match that</h2>
+            <p className="mt-3">Try a different word, or go back to the full menu.</p>
             <button
               type="button"
               className="btn-primary mt-6"
