@@ -98,7 +98,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-jam/60" />
+          <div className="fixed inset-0 bg-espresso/60" />
         </Transition.Child>
 
         <div className="fixed inset-y-0 right-0 flex w-full max-w-md">
@@ -112,18 +112,17 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             leaveTo="translate-x-full"
           >
             <Dialog.Panel className="flex w-full flex-col bg-page text-ink">
-              <div className="flex flex-none items-center justify-between bg-sugar px-6 py-4">
+              <div className="flex flex-none items-center justify-between border-b border-ink/15 px-6 py-4">
                 <Dialog.Title className="text-3xl">Your cart</Dialog.Title>
                 <button
                   type="button"
-                  className="grid h-12 w-12 place-items-center rounded-full transition hover:bg-page"
+                  className="grid h-12 w-12 place-items-center transition hover:bg-page"
                   onClick={onClose}
                   aria-label="Close cart"
                 >
                   <XMarkIcon className="h-7 w-7" aria-hidden="true" />
                 </button>
               </div>
-              <div className="scallop relative z-10 flex-none text-sugar" />
 
               {items.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 pb-16 text-center" role="status">
@@ -131,7 +130,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                   <p className="text-ink/80">
                     {placedOrder
                       ? "Our team will be in touch shortly to confirm the details and payment."
-                      : "The ovens have been busy. Pick a favorite and it will show up here."}
+                      : "Choose something from the menu and it will appear here."}
                   </p>
                   {placedOrder && placedOrder !== "received" && (
                     <p className="note-ok break-all">
@@ -144,33 +143,33 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 </div>
               ) : (
                 <form onSubmit={handleCheckout} noValidate className="flex min-h-0 flex-1 flex-col">
-                  <div className="-mt-5 flex-1 overflow-y-auto px-6 pb-8 pt-9">
+                  <div className="flex-1 overflow-y-auto px-6 pb-8 pt-6">
                     <ul className="space-y-5">
                       {items.map((item) => (
                         <li key={item.id} className="flex gap-4">
-                          <div className="relative h-24 w-24 flex-none overflow-hidden rounded-2xl bg-sugar">
+                          <div className="relative h-24 w-24 flex-none overflow-hidden bg-oat">
                             <Image src={item.image} alt="" fill className="object-cover" sizes="96px" />
                           </div>
                           <div className="flex min-w-0 flex-1 flex-col justify-between">
                             <div className="flex items-start justify-between gap-3">
-                              <p className="font-bold leading-snug">{item.name}</p>
-                              <p className="font-bold">${(item.price * item.quantity).toFixed(2)}</p>
+                              <p className="font-medium leading-snug">{item.name}</p>
+                              <p className="font-medium">${(item.price * item.quantity).toFixed(2)}</p>
                             </div>
                             <div className="flex items-center justify-between">
-                              <div className="flex items-center rounded-full border-2 border-ink/15">
+                              <div className="flex items-center border border-ink/15">
                                 <button
                                   type="button"
                                   aria-label={`Decrease quantity of ${item.name}`}
-                                  className="grid h-11 w-11 place-items-center rounded-full hover:bg-sugar"
+                                  className="grid h-11 w-11 place-items-center hover:bg-oat"
                                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                 >
                                   <MinusIcon className="h-4 w-4" aria-hidden="true" />
                                 </button>
-                                <span className="min-w-6 text-center font-bold">{item.quantity}</span>
+                                <span className="min-w-6 text-center font-medium">{item.quantity}</span>
                                 <button
                                   type="button"
                                   aria-label={`Increase quantity of ${item.name}`}
-                                  className="grid h-11 w-11 place-items-center rounded-full hover:bg-sugar"
+                                  className="grid h-11 w-11 place-items-center hover:bg-oat"
                                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                 >
                                   <PlusIcon className="h-4 w-4" aria-hidden="true" />
@@ -243,8 +242,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                               aria-pressed={customer.fulfillment === option}
                               onClick={() => setCustomer((prev) => ({ ...prev, fulfillment: option }))}
                               className={clsx(
-                                "chip justify-center capitalize",
-                                customer.fulfillment === option && "chip-on"
+                                "btn border border-ink/40 capitalize",
+                                customer.fulfillment === option && "border-brand bg-brand text-on-brand"
                               )}
                             >
                               {option}
@@ -274,7 +273,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     </div>
                   </div>
 
-                  <div className="flex-none border-t-2 border-ink/10 px-6 py-5">
+                  <div className="flex-none border-t border-ink/10 px-6 py-5">
                     {(errors.length > 0 || message) && (
                       <div className="note-error mb-4 text-[15px]" role="alert">
                         {message ?? (

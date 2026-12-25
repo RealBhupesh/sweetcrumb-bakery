@@ -8,7 +8,7 @@ export type GalleryImage = {
 };
 
 export const galleryImages: GalleryImage[] = [
-  { id: "g1", src: photo("1562440499-64c9a111f713"), alt: "Pink drip cake topped with macarons", category: "cakes" },
+  { id: "g1", src: photo("1511018556340-d16986a1c194"), alt: "The coffee bar and pastry counter", category: "ambience" },
   { id: "g2", src: photo("1530610476181-d83430b64dcd"), alt: "A morning pile of butter croissants", category: "pastries" },
   { id: "g3", src: photo("1568254183919-78a4f43a2877"), alt: "The pastry case, filled for the day", category: "ambience" },
   { id: "g4", src: photo("1608198093002-ad4e005484ec"), alt: "Loaves, rolls and baguettes", category: "bread" },

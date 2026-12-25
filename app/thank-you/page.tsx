@@ -4,17 +4,16 @@ import { photo } from "@/lib/images";
 
 export default function ThankYouPage({ searchParams }: { searchParams: { orderId?: string } }) {
   return (
-    <section className="bg-sugar">
-      <div className="awning" />
-      <div className="wrap flex flex-col items-center pb-16 pt-8 text-center">
-        <div className="pop cookie relative aspect-square w-[260px] bg-white">
+    <section className="bg-page">
+      <div className="wrap flex flex-col items-center pb-20 pt-12 text-center">
+        <div className="relative aspect-[4/3] w-full max-w-[440px] bg-linen">
           <Image
-            src={photo("1577998474517-7eeeed4e448a", 900)}
-            alt="Celebration cake with a lit sparkler"
+            src={photo("1541167760496-1628856ab772", 900)}
+            alt="Barista pouring a latte"
             fill
             priority
             className="object-cover"
-            sizes="260px"
+            sizes="440px"
           />
         </div>
         <h1 className="mt-8 text-[2.5rem] sm:text-6xl">Thank you for your order!</h1>

@@ -50,10 +50,10 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="Our story is baked into every layer"
+        title="Our story"
         description="SweetCrumb Bakery is a women-led, community-driven space where buttery layers, warm smiles, and sustainable sourcing come together."
-        image={photo("1534432182912-63863115e106", 1000)}
-        imageAlt="Bakery counter piled with cakes and buns"
+        image={photo("1511018556340-d16986a1c194", 2400)}
+        imageAlt="Dark-tiled coffee bar with chalkboard menus and a pastry counter"
       />
 
       <section className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -73,7 +73,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sugar">
+        <div className="relative aspect-[4/5] overflow-hidden bg-oat">
           <Image
             src={photo("1568254183919-78a4f43a2877")}
             alt="Glass pastry case filled with fresh bakes"
@@ -84,8 +84,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="What we care about" className="bg-awning text-white">
-        <div className="scallop text-page" />
+      <section aria-label="What we care about" className="bg-moss text-white">
         <div className="wrap grid gap-10 pb-14 pt-12 md:grid-cols-3">
           {values.map((value) => (
             <div key={value.title}>
@@ -93,9 +92,6 @@ export default function AboutPage() {
               <p className="mt-3 text-lg">{value.description}</p>
             </div>
           ))}
-        </div>
-        <div className="bg-page">
-          <div className="scallop text-awning" />
         </div>
       </section>
 
@@ -110,7 +106,7 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {teamMembers.map((member) => (
             <article key={member.id}>
-              <div className="cookie relative mx-auto aspect-square w-full max-w-[340px] bg-sugar">
+              <div className="relative aspect-[4/5] overflow-hidden bg-linen">
                 <Image
                   src={member.image}
                   alt={member.imageAlt}
@@ -119,30 +115,26 @@ export default function AboutPage() {
                   sizes="(min-width: 768px) 33vw, 340px"
                 />
               </div>
-              <h3 className="mt-6 text-3xl">{member.name}</h3>
-              <p className="mt-1 font-bold text-cherry">{member.role}</p>
+              <h3 className="mt-5 text-3xl">{member.name}</h3>
+              <p className="mt-1 font-medium text-brand">{member.role}</p>
               <p className="mt-3 text-ink/85">{member.bio}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="bg-custard">
-        <div className="scallop text-page" />
+      <section className="bg-linen">
         <div className="wrap pb-16 pt-14 sm:pb-20 sm:pt-20">
           <h2 className="h-section">How we got here</h2>
           <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((milestone) => (
-              <li key={milestone.year} className="border-t-4 border-cherry pt-5">
-                <p className="font-display text-5xl leading-none text-cherry">{milestone.year}</p>
+              <li key={milestone.year} className="border-t border-brand pt-5">
+                <p className="font-display text-4xl leading-none">{milestone.year}</p>
                 <h3 className="mt-4 text-2xl">{milestone.title}</h3>
                 <p className="mt-2 text-ink/85">{milestone.description}</p>
               </li>
             ))}
           </ol>
-        </div>
-        <div className="bg-page">
-          <div className="scallop text-custard" />
         </div>
       </section>
 
@@ -154,14 +146,14 @@ export default function AboutPage() {
             coffee program features direct-trade beans roasted in small batches, and we offset delivery emissions
             through local tree-planting partners.
           </p>
-          <ul className="mt-7 border-t-2 border-ink/10 font-bold">
-            <li className="border-b-2 border-ink/10 py-3.5">
+          <ul className="mt-7 border-t border-ink/10 font-medium">
+            <li className="border-b border-ink/10 py-3.5">
               Partnered with Willowbrook Compost Collective for daily pickup.
             </li>
-            <li className="border-b-2 border-ink/10 py-3.5">
+            <li className="border-b border-ink/10 py-3.5">
               All milks sourced from family-owned dairies within 120 miles.
             </li>
-            <li className="border-b-2 border-ink/10 py-3.5">
+            <li className="border-b border-ink/10 py-3.5">
               Seasonal menus reduce food waste and highlight local harvests.
             </li>
           </ul>
@@ -170,8 +162,8 @@ export default function AboutPage() {
           <h2 className="h-section">Good questions</h2>
           <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
-              <details key={faq.question} open={index === 0} className="group rounded-3xl bg-sugar px-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+              <details key={faq.question} open={index === 0} className="group bg-oat px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <PlusIcon className="h-6 w-6 flex-none transition group-open:rotate-45" aria-hidden="true" />
                 </summary>

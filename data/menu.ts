@@ -151,7 +151,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Floral Buttercream Cake",
         description: "Choose your sponge, filling, and florals for an unforgettable centerpiece.",
         price: 95,
-        image: photo("1562777717-dc6984f65a63"),
+        image: photo("1559620192-032c4bc4674e"),
         tags: ["customizable"]
       },
       {

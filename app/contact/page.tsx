@@ -40,10 +40,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title="Come by and say hello"
+        title="Visit us"
         description="We’re in the heart of Willowbrook with cozy seating, friendly baristas, and the scent of warm bread welcoming you inside."
-        image={photo("1541167760496-1628856ab772", 1000)}
-        imageAlt="Barista pouring latte art into a white cup"
+        image={photo("1600093463592-8e36ae95ef56", 2400)}
+        imageAlt="Plant-filled café with wooden tables and a long bar"
       />
 
       <section className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -62,16 +62,16 @@ export default function ContactPage() {
           </address>
 
           <h3 className="mt-8 text-2xl">Opening hours</h3>
-          <dl className="mt-3 border-t-2 border-ink/10">
+          <dl className="mt-3 border-t border-ink/10">
             {bakery.hours.map((slot) => (
-              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-b-2 border-ink/10 py-3">
-                <dt className="font-bold">{slot.days}</dt>
+              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-b border-ink/10 py-3">
+                <dt className="font-medium">{slot.days}</dt>
                 <dd>{slot.time}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-8 overflow-hidden rounded-[2rem] bg-sugar">
+          <div className="mt-8 overflow-hidden bg-oat">
             <iframe
               title="Map showing SweetCrumb Bakery"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.692095958541!2d-73.99260181116742!3d40.73061047129022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQzJzUwLjIiTiA3M8KwNTknMjEuNCJX!5e0!3m2!1sen!2sus!4v1635708492432!5m2!1sen!2sus"
@@ -87,7 +87,7 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="grid content-start gap-5 self-start rounded-[2rem] bg-sugar p-6 sm:p-10">
+        <form onSubmit={handleSubmit} className="grid content-start gap-5 self-start bg-oat p-6 sm:p-10">
           <div>
             <h2 className="text-3xl sm:text-4xl">Send us a message</h2>
             <p className="mt-3 text-ink/85">

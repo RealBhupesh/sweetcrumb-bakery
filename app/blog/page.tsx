@@ -11,10 +11,10 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        title="Fresh from the oven journal"
+        title="The journal"
         description="Baking tips, behind-the-scenes stories, and seasonal specials from the SweetCrumb team."
-        image={photo("1509365465985-25d11c17e812", 1000)}
-        imageAlt="Cinnamon swirl buns scattered with pearl sugar"
+        image={photo("1509365465985-25d11c17e812", 2400)}
+        imageAlt="Cinnamon swirls scattered with pearl sugar"
       />
 
       <div className="wrap space-y-16 py-16 sm:space-y-24 sm:py-24">
@@ -22,7 +22,7 @@ export default function BlogPage() {
           <article key={post.slug} id={post.slug} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div
               className={clsx(
-                "relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sugar",
+                "relative aspect-[4/3] overflow-hidden bg-oat",
                 index % 2 === 1 && "lg:order-2"
               )}
             >
@@ -35,7 +35,7 @@ export default function BlogPage() {
               />
             </div>
             <div>
-              <p className="font-bold text-cherry">
+              <p className="font-medium text-brand">
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>, by {post.author}
               </p>
               <h2 className="h-section mt-3">{post.title}</h2>
@@ -43,7 +43,7 @@ export default function BlogPage() {
               <p className="mt-4 max-w-[62ch] text-ink/80">{post.content}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((tag) => (
-                  <li key={tag} className="rounded-full bg-sugar px-4 py-1 text-[15px] font-bold first-letter:uppercase">
+                  <li key={tag} className="bg-oat px-4 py-1 text-[15px] font-medium first-letter:uppercase">
                     {tag}
                   </li>
                 ))}

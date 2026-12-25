@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { headingFont, bodyFont } from "@/lib/fonts";
 import { photo } from "@/lib/images";
-import { CookieClip } from "@/components/ui/CookieClip";
 import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -63,7 +62,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           >
             Skip to content
           </a>
-          <CookieClip />
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main id="main" className="flex-1">{children}</main>
