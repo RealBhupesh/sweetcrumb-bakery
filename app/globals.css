@@ -4,99 +4,104 @@
 
 :root {
   color-scheme: light;
-  --page: 250 248 244;
+  --page: 255 255 255;
   --card: 255 255 255;
-  --oat: 240 235 226;
-  --linen: 230 222 209;
-  --ink: 33 24 19;
-  --brand: 38 56 45;
-  --on-brand: 250 248 244;
+  --oat: 240 240 238;
+  --linen: 255 199 46;
+  --ink: 18 18 18;
+  --brand: 222 47 20;
+  --on-brand: 255 255 255;
 }
 
 .dark {
   color-scheme: dark;
-  --page: 20 15 12;
-  --card: 30 23 19;
-  --oat: 33 26 21;
-  --linen: 46 37 30;
-  --ink: 241 234 224;
-  --brand: 205 170 116;
-  --on-brand: 27 19 16;
+  --page: 18 18 18;
+  --card: 28 28 28;
+  --oat: 32 32 32;
+  --linen: 58 46 14;
+  --ink: 245 245 243;
+  --brand: 255 196 216;
+  --on-brand: 18 18 18;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-page font-body text-base leading-relaxed text-ink antialiased;
+    @apply bg-page font-body text-lg leading-relaxed text-ink antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-normal leading-[1.12];
+    @apply font-extrabold leading-[1.08] tracking-[-0.02em];
     text-wrap: balance;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-brand;
+    @apply outline outline-[3px] outline-offset-2 outline-current;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-10;
+    @apply mx-auto w-full max-w-[1920px] px-5 sm:px-8;
+  }
+
+  .poster {
+    @apply font-display font-normal uppercase leading-[0.82] tracking-normal;
   }
 
   .h-section {
-    @apply text-[2.1rem] sm:text-[3rem];
+    @apply text-[clamp(2.25rem,4.4vw,4.25rem)] leading-[1.04];
   }
 
   .btn {
-    @apply inline-flex min-h-[50px] items-center justify-center gap-2 px-7 py-3 text-base font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 px-6 py-3 text-lg font-bold leading-tight transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-brand text-on-brand hover:bg-ink hover:text-page;
+    @apply btn bg-ink text-page hover:bg-brand hover:text-on-brand;
   }
 
   .btn-outline {
-    @apply btn border border-ink/40 text-ink hover:border-ink hover:bg-ink hover:text-page;
+    @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-page;
   }
 
-  .btn-brass {
-    @apply btn bg-brass text-espresso hover:bg-milk;
+  /* For use on the poster inks, where the theme colours do not apply */
+  .btn-coal {
+    @apply btn bg-coal text-white hover:bg-white hover:text-coal;
   }
 
-  .btn-ghost {
-    @apply btn border border-milk/50 text-milk hover:bg-milk hover:text-espresso;
+  .btn-pink {
+    @apply btn bg-pink text-coal hover:bg-white;
   }
 
   .link {
-    @apply font-medium text-brand underline decoration-1 underline-offset-4 hover:text-ink;
+    @apply font-medium text-ink underline decoration-2 underline-offset-4 hover:text-brand;
   }
 
   .chip {
-    @apply inline-flex min-h-[44px] flex-none items-center border-b-2 border-transparent px-1 text-base text-ink/75 transition-colors hover:text-ink;
+    @apply inline-flex min-h-[44px] flex-none items-center text-lg font-semibold text-ink/75 transition-colors hover:text-ink;
   }
 
   .chip-on {
-    @apply border-brand text-ink;
+    @apply text-ink underline decoration-brand decoration-4 underline-offset-8;
   }
 
   .label {
-    @apply grid content-start gap-1.5 text-[15px] font-medium text-ink;
+    @apply grid content-start gap-1.5 text-[17px] font-semibold text-ink;
   }
 
   .field {
-    @apply min-h-[50px] w-full border border-ink/45 bg-card px-4 py-2.5 text-base font-normal text-ink placeholder:text-ink/60 focus:border-brand focus:ring-1 focus:ring-brand;
+    @apply min-h-[50px] w-full border-2 border-ink bg-card px-4 py-2 text-lg font-normal text-ink placeholder:text-ink/70 focus:border-brand focus:ring-2 focus:ring-brand;
   }
 
   .check {
-    @apply h-5 w-5 flex-none border border-ink/50 bg-card text-brand focus:ring-brand focus:ring-offset-0;
+    @apply h-6 w-6 flex-none border-2 border-ink bg-card text-brand focus:ring-brand focus:ring-offset-0;
   }
 
   .note-ok {
@@ -104,7 +109,7 @@
   }
 
   .note-error {
-    @apply border border-ink bg-card px-5 py-4 text-ink;
+    @apply border-2 border-ink bg-card px-5 py-4 text-ink;
   }
 }
 
@@ -120,7 +125,7 @@
     animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .settle {
-    animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
@@ -138,12 +143,13 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(40px);
   }
 }
 
 @keyframes settle {
   from {
-    transform: scale(1.05);
+    opacity: 0;
+    transform: translateY(14%) rotate(6deg);
   }
 }

@@ -1,41 +1,38 @@
-import Image from "next/image";
 import { bakery } from "@/lib/bakery";
-import { photo } from "@/lib/images";
+import { Cutout } from "@/components/ui/Cutout";
 
 export function VisitCallout() {
   return (
-    <section className="grid bg-oat lg:grid-cols-2">
-      <div className="relative min-h-[320px] sm:min-h-[460px] lg:order-2 lg:min-h-[640px]">
-        <Image
-          src={photo("1600093463592-8e36ae95ef56", 1800)}
-          alt="Plant-filled café with wooden tables and a white-tiled bar"
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-      </div>
-      <div className="flex flex-col justify-center px-5 py-14 sm:px-10 lg:ml-auto lg:w-full lg:max-w-[640px] lg:py-20 lg:pr-20">
-        <h2 className="h-section">Stay for a coffee</h2>
-        <p className="mt-4 text-lg text-ink/80">
-          Find us at {bakery.address} in Willowbrook. Order ahead for a quick pickup, or settle in for a latte and a slow
-          morning with friends.
-        </p>
-        <dl className="mt-8">
-          {bakery.hours.map((slot) => (
-            <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-t border-ink/20 py-3.5 last:border-b">
-              <dt>{slot.days}</dt>
-              <dd className="tabular-nums">{slot.time}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a href={bakery.mapsHref} target="_blank" rel="noreferrer" className="btn-primary">
-            Get directions
-          </a>
-          <a href={bakery.phoneHref} className="btn-outline">
-            Call {bakery.phone}
-          </a>
+    <section className="relative overflow-hidden bg-green text-white">
+      <div className="wrap pb-14 pt-10 sm:pb-20">
+        <h2 className="poster whitespace-nowrap text-[23.5vw] !leading-[0.86] text-yellow">Come hungry</h2>
+        <div className="relative z-10 mt-6 max-w-[560px] lg:mt-10">
+          <p className="text-xl leading-normal sm:text-2xl sm:leading-normal">
+            Find us at {bakery.address} in Willowbrook. Order ahead for a quick pickup, or stay for a latte and a slow
+            morning with friends.
+          </p>
+          <dl className="mt-7 text-xl font-bold sm:text-2xl">
+            {bakery.hours.map((slot) => (
+              <div key={slot.days} className="flex flex-wrap justify-between gap-x-6 border-t-2 border-white py-3">
+                <dt>{slot.days}</dt>
+                <dd>{slot.time.replaceAll(":00", "")}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={bakery.mapsHref} target="_blank" rel="noreferrer" className="btn-pink">
+              Get directions
+            </a>
+            <a href={bakery.phoneHref} className="btn-coal">
+              Call {bakery.phone}
+            </a>
+          </div>
         </div>
+        <Cutout
+          name="loaf"
+          sizes="(min-width: 1024px) 56vw, 110vw"
+          className="-mb-40 ml-[8%] mt-6 w-[105%] max-w-none lg:absolute lg:-bottom-[9vw] lg:-right-[6vw] lg:m-0 lg:w-[55vw]"
+        />
       </div>
     </section>
   );

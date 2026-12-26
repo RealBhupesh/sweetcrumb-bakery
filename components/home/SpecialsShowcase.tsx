@@ -1,48 +1,61 @@
-import Image from "next/image";
 import { todaysSpecials } from "@/data/menu";
 import { AddToCartButton } from "@/components/ui/AddToCartButton";
+import { Cutout } from "@/components/ui/Cutout";
+
+const [tart, latte] = todaysSpecials;
+
+function Details({ special }: { special: (typeof todaysSpecials)[number] }) {
+  return (
+    <>
+      <p className="max-w-[30ch] text-xl leading-normal">{special.description}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p className="text-4xl font-extrabold">${special.price.toFixed(2)}</p>
+        <AddToCartButton
+          tone="coal"
+          item={{
+            id: special.id,
+            name: special.title,
+            price: special.price,
+            category: "Today’s specials",
+            image: special.image
+          }}
+        />
+        <p>{special.available}</p>
+      </div>
+    </>
+  );
+}
 
 export function SpecialsShowcase() {
   return (
-    <section className="wrap py-20 sm:py-28">
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
-        <h2 className="h-section">Today’s specials</h2>
-        <p className="max-w-[52ch] text-lg text-ink/80">
-          Small batches that change with the seasons. Order ahead, or drop by early before they’re gone.
-        </p>
-      </div>
-      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
-        {todaysSpecials.map((special) => (
-          <article key={special.id}>
-            <div className="relative aspect-[5/4] overflow-hidden bg-linen">
-              <Image
-                src={special.image}
-                alt={special.title}
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-            </div>
-            <div className="mt-6 flex items-baseline justify-between gap-4">
-              <h3 className="text-[1.75rem] sm:text-3xl">{special.title}</h3>
-              <p className="text-xl tabular-nums">${special.price.toFixed(2)}</p>
-            </div>
-            <p className="mt-2 max-w-[48ch] text-ink/80">{special.description}</p>
-            <div className="mt-4 flex items-center gap-6">
-              <AddToCartButton
-                item={{
-                  id: special.id,
-                  name: special.title,
-                  price: special.price,
-                  category: "Today’s specials",
-                  image: special.image
-                }}
-              />
-              <span className="text-ink/75">{special.available}</span>
-            </div>
-          </article>
-        ))}
-      </div>
+    <section aria-labelledby="specials" className="grid text-coal lg:grid-cols-2">
+      <h2 id="specials" className="sr-only">
+        Today’s specials
+      </h2>
+
+      <article className="relative flex flex-col overflow-hidden bg-yellow sm:min-h-[720px] p-5 sm:p-8 lg:min-h-[56vw]">
+        <h3 className="max-w-[11ch] text-[clamp(3rem,13vw,5.5rem)] !leading-[0.98] lg:text-[5.6vw]">{tart.title}</h3>
+        <Cutout
+          name="tart"
+          sizes="(min-width: 1024px) 34vw, 75vw"
+          className="-mr-[21px] ml-auto w-[82%] max-w-none sm:absolute sm:-right-px sm:bottom-[8%] sm:mr-0 sm:w-[46%] lg:bottom-[4%] lg:w-[60%]"
+        />
+        <div className="relative mt-auto pt-5 sm:max-w-[42%] sm:pt-8">
+          <Details special={tart} />
+        </div>
+      </article>
+
+      <article className="relative flex flex-col overflow-hidden bg-pink sm:min-h-[720px] p-5 sm:p-8 lg:min-h-[56vw]">
+        <Cutout
+          name="latte"
+          sizes="(min-width: 1024px) 34vw, 75vw"
+          className="mx-auto -mt-5 w-[74%] sm:-mt-8 sm:w-[60%] lg:w-[62%]"
+        />
+        <div className="relative mt-auto">
+          <h3 className="mb-4 mt-6 text-[clamp(3rem,13vw,5.5rem)] !leading-[0.98] lg:text-[5.6vw]">{latte.title}</h3>
+          <Details special={latte} />
+        </div>
+      </article>
     </section>
   );
 }

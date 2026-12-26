@@ -1,8 +1,8 @@
 export default function PrivacyPage() {
   return (
     <div className="wrap py-16 sm:py-24">
-      <h1 className="text-[2.5rem] sm:text-6xl">Privacy policy</h1>
-      <div className="mt-8 max-w-[65ch] space-y-5 text-lg text-ink/85">
+      <h1 className="text-[clamp(2.75rem,7vw,6rem)] text-brand">Privacy policy</h1>
+      <div className="mt-8 max-w-[65ch] space-y-5 text-xl leading-relaxed">
         <p>
           SweetCrumb Bakery respects your privacy. We use your information solely to respond to inquiries, fulfill orders, and share updates when you opt in. We never sell or share your personal data with third parties.
         </p>

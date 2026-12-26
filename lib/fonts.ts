@@ -1,14 +1,15 @@
-import { Hanken_Grotesk, Marcellus } from "next/font/google";
+import { Archivo, League_Gothic } from "next/font/google";
 
-export const headingFont = Marcellus({
+// Only for the giant poster titles. Everything meant to be read uses the body font.
+export const headingFont = League_Gothic({
   subsets: ["latin"],
   variable: "--font-heading",
-  display: "swap",
-  weight: "400"
+  display: "swap"
 });
 
-export const bodyFont = Hanken_Grotesk({
+export const bodyFont = Archivo({
   subsets: ["latin"],
+  axes: ["wdth"],
   variable: "--font-body",
   display: "swap"
 });
